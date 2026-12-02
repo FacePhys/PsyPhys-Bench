@@ -9,7 +9,14 @@
 </p>
 
 <p align="center">
-  <b>FacePhys Team</b>
+  Yifei Li<sup>*</sup> &nbsp;·&nbsp; Juncheng Yan<sup>*</sup> &nbsp;·&nbsp; Naichuan Zheng<sup>*</sup> &nbsp;·&nbsp;
+  Jack Tang<sup>*</sup> &nbsp;·&nbsp; Peiyu Wang<sup>*</sup> &nbsp;·&nbsp; Mingyu Zhang &nbsp;·&nbsp;
+  Yiru Zhang &nbsp;·&nbsp; Yuntao Wang &nbsp;·&nbsp; Yuanchun Shi
+</p>
+
+<p align="center">
+  <b>FacePhys Team</b><br/>
+  <sup>*</sup>Equal contribution
 </p>
 
 <p align="center">
@@ -265,7 +272,8 @@ to build surveillance systems.
 ```bibtex
 @misc{psyphysbench2026,
   title  = {{PsyPhys-Bench}: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?},
-  author = {{FacePhys Team}},
+  author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
+            Zhang, Mingyu and Zhang, Yiru and Wang, Yuntao and Shi, Yuanchun},
   year   = {2026},
   note   = {FacePhys technical report}
 }
