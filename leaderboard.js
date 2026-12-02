@@ -82,3 +82,39 @@
     navigator.clipboard.writeText(text).then(() => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500); });
   }));
 })();
+
+// Findings carousel: auto-advance every 6 s, arrows, dots, swipe; pauses while hovered.
+(function () {
+  const root = document.getElementById('findings-carousel');
+  if (!root) return;
+  const track = root.querySelector('.track');
+  const slides = root.querySelectorAll('.slide');
+  const dots = root.querySelector('.dots');
+  let i = 0, timer = null;
+  slides.forEach((_, k) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `Figure ${k + 1}`);
+    b.addEventListener('click', () => { go(k); restart(); });
+    dots.appendChild(b);
+  });
+  function go(k) {
+    i = (k + slides.length) % slides.length;
+    track.style.transform = `translateX(-${i * 100}%)`;
+    dots.querySelectorAll('button').forEach((b, n) => b.classList.toggle('on', n === i));
+  }
+  function restart() { clearInterval(timer); timer = setInterval(() => go(i + 1), 6000); }
+  root.querySelector('.prev').addEventListener('click', () => { go(i - 1); restart(); });
+  root.querySelector('.next').addEventListener('click', () => { go(i + 1); restart(); });
+  root.addEventListener('mouseenter', () => clearInterval(timer));
+  root.addEventListener('mouseleave', restart);
+  let x0 = null;
+  root.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+    x0 = null;
+  });
+  go(0);
+  restart();
+})();

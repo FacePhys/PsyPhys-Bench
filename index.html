@@ -107,7 +107,7 @@
       </table>
     </div>
     <div class="figure">
-      <img src="assets/benchmark.png" alt="Tasks and test sets">
+      <img src="assets/benchmark.png" alt="Tasks and test sets" class="fig-benchmark">
       <p class="caption"><b>Tasks and test sets.</b> (a) Six signals and three states over 27 test sets. (b) Items per
         task in the lite split of the signal tier (7,868 items, at most 400 per test set) and the state tier (2,242
         items).</p>
@@ -132,22 +132,29 @@
       <div class="card"><div class="big">0.85 → ≤ 0.11</div><h4>The encoder loses the pulse</h4><p>A training-free rPPG method reads heart rate from the very frames the VLMs get. A linear decoder reads it from the patch embedding (0.83–0.86) but not after the projector.</p></div>
       <div class="card"><div class="big">± 0.2 bpm</div><h4>Answers ignore temporal evidence</h4><p>Freezing or shuffling the frames barely changes the answers, and a facial flicker swept from 48 to 108&nbsp;bpm moves no model's mean answer by more than 0.2&nbsp;bpm.</p></div>
     </div>
-    <div class="figure">
-      <img src="assets/prior.png" alt="Answers from a prior" style="max-width:720px">
-      <p class="caption"><b>Answers from a prior.</b> VLMs answer heart-rate questions with a few habitual values that
-        do not follow the sensor; PsyPhys-VLM follows it on the same clips.</p>
-    </div>
-    <div class="two-col">
-      <div class="figure">
-        <img src="assets/pulse_maps.png" alt="Where the pulse disappears">
-        <p class="caption"><b>Where the pulse disappears.</b> Pulse power per patch through the layers: rPPG
-          specialists keep and strengthen it, VLM encoders flatten it from their first layer (1 = no pulse).</p>
+    <div class="carousel" id="findings-carousel" aria-roledescription="carousel">
+      <div class="viewport">
+        <div class="track">
+          <figure class="slide">
+            <div class="frame"><img src="assets/prior.png" alt="Answers from a prior"></div>
+            <figcaption><b>Answers from a prior.</b> VLMs answer heart-rate questions with a few habitual values that
+              do not follow the sensor; PsyPhys-VLM follows it on the same clips.</figcaption>
+          </figure>
+          <figure class="slide">
+            <div class="frame"><img src="assets/pulse_maps.png" alt="Where the pulse disappears"></div>
+            <figcaption><b>Where the pulse disappears.</b> Pulse power per patch through the layers: rPPG specialists
+              keep and strengthen it, VLM encoders flatten it from their first layer (1 = no pulse).</figcaption>
+          </figure>
+          <figure class="slide">
+            <div class="frame"><img src="assets/interventions.png" alt="Changing the visual input"></div>
+            <figcaption><b>Changing the visual input.</b> Freezing or shuffling the frames, or imposing a facial
+              flicker or torso sway at a set rate, leaves the answers where they were.</figcaption>
+          </figure>
+        </div>
       </div>
-      <div class="figure">
-        <img src="assets/interventions.png" alt="Changing the visual input">
-        <p class="caption"><b>Changing the visual input.</b> Freezing or shuffling the frames, or imposing a facial
-          flicker or torso sway at a set rate, leaves the answers where they were.</p>
-      </div>
+      <button class="arrow prev" aria-label="Previous figure">&#8249;</button>
+      <button class="arrow next" aria-label="Next figure">&#8250;</button>
+      <div class="dots"></div>
     </div>
   </div>
 </section>
@@ -155,8 +162,8 @@
 <section id="model">
   <div class="container">
     <h2>PsyPhys-VLM <small style="color:var(--muted);font-size:16px">(coming later)</small></h2>
-    <div class="two-col">
-      <div>
+    <div class="model-row">
+      <div class="model-text">
         <p class="lead" style="text-align:left">To test the diagnosis, PsyPhys-VLM keeps the frozen encoder of
           Qwen3-VL-2B for semantic tasks and adds the two missing operations beside it from the source video: skin color
           averaged at source resolution, a pixel pathway that differences neighboring face frames, and optical flow over
@@ -166,7 +173,7 @@
           breaks heart rate and removing the flow breaks respiration, so each rate depends on the operation the analysis
           assigns to it. From its own readings it recognizes recent exercise at <b>60.9%</b> balanced accuracy.</p>
       </div>
-      <div class="figure" style="margin-top:0"><img src="assets/psyphys_vlm.png" alt="PsyPhys-VLM"></div>
+      <div class="model-fig"><img src="assets/psyphys_vlm.png" alt="PsyPhys-VLM"></div>
     </div>
   </div>
 </section>

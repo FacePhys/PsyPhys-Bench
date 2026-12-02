@@ -153,3 +153,41 @@ footer img { height: 26px; margin: 0 auto 10px; opacity: 0.9; }
   .nav .links { display: none; }
 }
 .two-col .lead + .lead { margin-top: 14px; }
+
+/* dataset figure: narrower */
+.figure img.fig-benchmark { max-width: 780px; width: 100%; }
+
+/* findings carousel: one figure at a time, slides left/right, auto-advances */
+.carousel { position: relative; max-width: 760px; margin: 30px auto 0; }
+.carousel .viewport { overflow: hidden; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+.carousel .track { display: flex; transition: transform 0.6s ease; }
+.carousel .slide { flex: 0 0 100%; margin: 0; padding: 22px 56px 18px; }
+.carousel .frame { height: 300px; display: flex; align-items: center; justify-content: center; }
+.carousel .frame img { max-height: 100%; max-width: 100%; width: auto; border-radius: 8px; }
+.carousel figcaption { color: var(--muted); font-size: 14.5px; margin-top: 12px; min-height: 46px; }
+.carousel figcaption b { color: var(--ink); }
+.carousel .arrow {
+  position: absolute; top: 44%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.95); color: var(--teal-dark);
+  font-size: 26px; line-height: 34px; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.carousel .arrow:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+.carousel .prev { left: 10px; }
+.carousel .next { right: 10px; }
+.carousel .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.carousel .dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #c9d3d8; cursor: pointer; }
+.carousel .dots button.on { background: var(--teal); width: 24px; border-radius: 5px; }
+
+/* model section: the diagram is no taller than the text beside it */
+.model-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: stretch; }
+.model-text .lead + .lead { margin-top: 14px; }
+.model-fig { position: relative; min-height: 220px; }             /* the row's height comes from the text */
+.model-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+
+@media (max-width: 860px) {
+  .model-row { grid-template-columns: 1fr; }
+  .model-fig { min-height: 0; }
+  .model-fig img { position: static; height: auto; }
+  .carousel .slide { padding: 16px 40px 12px; }
+  .carousel .frame { height: 240px; }
+}
