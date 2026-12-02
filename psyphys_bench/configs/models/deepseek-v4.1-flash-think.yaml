@@ -1,0 +1,20 @@
+name: deepseek-v4.1-flash-think
+served_model: DeepSeek-V4.1-Flash
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 48
+timeout_s: 3600
+retries: 3
+generation:
+  max_tokens: 32768
+  temperature: 1.0
+  top_p: 0.95
+  chat_template_kwargs: {thinking: true}
+serving:
+  repo: deepseek-ai/DeepSeek-V4.1-Flash
+  revision: 55f597c92cc1d1d307450ffc84869c90f4834360
+  engine: vllm
+  version: 0.32.0
+  tp: 8
+  max_model_len: 65536
+  args: [--tokenizer-mode, deepseek_v41, --reasoning-parser, deepseek_v41]

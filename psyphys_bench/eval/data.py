@@ -4,7 +4,7 @@
     load(index_dir, data_dir, tier='state')                    state tier: all 3,850 state items
     load(index_dir, data_dir, tier='vv100')                    VitalVideos items rebuilt from the vv100 videos
 
-Samples keep the index order; the scorer's bootstrap depends on it. data_dir is the output of `psyphys-build`:
+Samples keep the index order; the scorer's bootstrap depends on it. data_dir is the output of `python -m psyphys_bench.build`:
   <data_dir>/labels.jsonl                      {"item_id", "label"}
   <data_dir>/frames/<item_id>/frames.json      {"frames": [[file name, time_s], ...], "duration_s"}
 with_frames=False skips the frame check (scoring needs only labels).

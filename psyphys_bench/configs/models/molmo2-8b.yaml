@@ -1,0 +1,18 @@
+name: molmo2-8b
+served_model: Molmo2-8B
+endpoints: ['http://localhost:8000/v1']
+system_prompt: in_user
+max_images: 64
+concurrency_per_endpoint: 24
+timeout_s: 1800
+retries: 3
+generation: {max_tokens: 1024, temperature: 0}
+serving:
+  repo: allenai/Molmo2-8B
+  revision: b1aa78e76ef6d5360f88b17da6e60dfaaa778edd
+  engine: vllm
+  version: 0.32.0
+  tp: 1
+  max_model_len: 36864
+  args: [--trust-remote-code, --max-num-batched-tokens, '65536']
+  preprocessor: {max_crops: 2}

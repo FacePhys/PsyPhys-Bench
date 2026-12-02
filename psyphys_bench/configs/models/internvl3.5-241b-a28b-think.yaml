@@ -1,0 +1,31 @@
+name: internvl3.5-241b-a28b-think
+served_model: InternVL3.5-241B-A28B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 128
+timeout_s: 3600
+retries: 3
+generation: {max_tokens: 16000, temperature: 0.6, top_p: 1.0, top_k: 50}
+generation_by_tier:
+  signal: {max_tokens: 24000}
+system_prefix: 'You are an AI assistant that rigorously follows this response protocol:
+
+
+  1. First, conduct a detailed analysis of the question. Consider different angles, potential solutions, and reason through
+  the problem step-by-step. Enclose this entire thinking process within <think> and </think> tags.
+
+
+  2. After the thinking section, provide a clear, concise, and direct answer to the user''s question. Separate the answer
+  from the think section with a newline.
+
+
+  Ensure that the thinking process is thorough but remains focused on the query. The final answer should be standalone and
+  not reference the thinking section.'
+serving:
+  repo: OpenGVLab/InternVL3_5-241B-A28B
+  revision: c5e57e0880d4a238bb497295fece9be3c8914e74
+  engine: vllm
+  version: 0.32.0
+  tp: 8
+  max_model_len: 40960
+  args: [--trust-remote-code, --hf-overrides, '{"max_dynamic_patch": 1}', --reasoning-parser, deepseek_r1]

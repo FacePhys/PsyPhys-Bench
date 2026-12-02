@@ -1,0 +1,24 @@
+name: qwen3.6-27b
+served_model: Qwen3.6-27B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 24
+timeout_s: 1800
+retries: 3
+generation:
+  max_tokens: 1024
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 1.5
+  repetition_penalty: 1.0
+  chat_template_kwargs: {enable_thinking: false}
+serving:
+  repo: Qwen/Qwen3.6-27B
+  revision: cea40373b9214dd387123e68841890af30dcd469
+  engine: vllm
+  version: 0.32.0
+  tp: 2
+  max_model_len: 32768
+  args: [--reasoning-parser, qwen3]

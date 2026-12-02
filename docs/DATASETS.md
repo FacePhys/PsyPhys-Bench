@@ -3,7 +3,8 @@
 PsyPhys-Bench redistributes none of these datasets. Request each from its owners, accept their terms, and point
 `roots.yaml` at the folder that holds it. "Root" below is that folder; paths in the index are relative to it.
 
-Datasets marked **by content** have file paths that reveal the label (a class folder or a file-name code), so the
+Datasets marked **by content** have file paths that reveal the label (a class folder or a file-name code) or the
+participant (SUMS folders are named after people), so the
 index identifies their files by a content key (sha256 of the first MiB and the size) instead of a path. Extract their
 archives anywhere under the root; the builder finds each file by its key.
 
@@ -16,7 +17,7 @@ archives anywhere under the root; the builder finds each file by its key.
 | COHFACE | https://zenodo.org/records/4081054 (Idiap EULA) | `<subject>/<session>/data.avi`, `data.hdf5` | the 160 recordings of `protocols/all/all.txt` |
 | MMPD | https://github.com/McJackTang/MMPD_rPPG_dataset (release agreement) | `subject*/p*_*.mat` | **by content** (the file index encodes before/after exercise) |
 | VitalVideos-Europe | https://vitalvideos.org/ (data transfer agreement) | `vvAllCompressed/<GUID>_<k>.mp4`, `<GUID>.json` | see "VitalVideos subset" below |
-| SUMS (Summit Vitals) | https://github.com/thuhci/SUMS (release agreement) | `dataset/<id>/` and `dataset2/<id>/` with `video_RAW_YUV420_face.avi`, `BVP.csv`, `RR.csv`, `SpO2.csv`, `frames_timestamp.csv` | the raw face video is used |
+| SUMS (Summit Vitals) | https://github.com/thuhci/SUMS (release agreement) | `dataset/<id>/` and `dataset2/<id>/` with `video_RAW_YUV420_face.avi`, `BVP.csv`, `RR.csv`, `SpO2.csv`, `frames_timestamp.csv` | **by content**; the raw face video is used, the sensor files next to it |
 | DFEW | https://dfew-dataset.github.io/download.html (application) | `DFEW.zip` (or its contents): `DFEW/clip_244x244_16f/`, `DFEW/EmoLabel_DataSplit/` | official fold 1, single-labeled clips |
 | MAFW | https://mafw-database.github.io/MAFW/ (EULA) | `MAFW.zip` (or its contents): `MAFW/MAFW/data/clips/`, `MAFW/MAFW/Train & Test Set/` | official fold 1, single-label, no caption |
 | CREMA-D | https://github.com/CheyneyComputerScience/CREMA-D | `VideoFlash/*.flv` | labels ship with the index (ODbL 1.0) |

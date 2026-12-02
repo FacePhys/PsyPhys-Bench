@@ -1,0 +1,9 @@
+name: gemini-3.8-flash
+served_model: gemini-3.8-flash
+endpoints: ['https://PROVIDER/v1']
+api_key_env: GEMINI_API_KEY
+max_images: 64
+concurrency_per_endpoint: 16
+timeout_s: 900
+retries: 8
+generation: {max_tokens: 1024}

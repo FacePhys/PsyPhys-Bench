@@ -1,0 +1,24 @@
+name: qwen3.5-9b-think
+served_model: Qwen3.5-9B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 128
+timeout_s: 3600
+retries: 3
+generation:
+  max_tokens: 32768
+  temperature: 1.0
+  top_p: 0.95
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 1.5
+  repetition_penalty: 1.0
+  chat_template_kwargs: {enable_thinking: true}
+serving:
+  repo: Qwen/Qwen3.5-9B
+  revision: 460979c3d11864dd16408d860ac930a360a2fac2
+  engine: vllm
+  version: 0.32.0
+  tp: 1
+  max_model_len: 65536
+  args: [--reasoning-parser, qwen3]

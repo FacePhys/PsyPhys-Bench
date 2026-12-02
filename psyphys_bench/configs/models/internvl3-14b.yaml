@@ -1,0 +1,16 @@
+name: internvl3-14b
+served_model: InternVL3-14B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 64
+timeout_s: 1800
+retries: 3
+generation: {max_tokens: 1024, temperature: 1.0, top_p: 1.0, top_k: 50}
+serving:
+  repo: OpenGVLab/InternVL3-14B
+  revision: 886b30595be98fe8b60c250cecd5a1c66744895e
+  engine: vllm
+  version: 0.32.0
+  tp: 1
+  max_model_len: 32768
+  args: [--trust-remote-code, --hf-overrides, '{"max_dynamic_patch": 1}', --chat-template, psyphys_bench/configs/chat_templates/internvl3.jinja]

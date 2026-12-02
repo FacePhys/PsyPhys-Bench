@@ -92,7 +92,7 @@ def main():
     ap.add_argument('--report', action='store_true')
     ap.add_argument('--workers', type=int, default=16)
     a = ap.parse_args()
-    for tier in ('signal', 'state'):
+    for tier in ('signal', 'state', 'vv100'):
         d = a.run_dir / tier
         out = d / 'judge.jsonl'
         done = {json.loads(l)['key'] for l in out.open()} if out.exists() else set()

@@ -1,0 +1,16 @@
+name: llava-onevision-2-8b
+served_model: LLaVA-OneVision-2-8B-Instruct
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 24
+timeout_s: 1800
+retries: 3
+generation: {max_tokens: 1024, temperature: 0}
+serving:
+  repo: lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct
+  revision: c7883a1a8757af72f1b8d7106e161d7845f17687
+  engine: vllm
+  version: 0.32.0
+  tp: 1
+  max_model_len: 32768
+  args: [--trust-remote-code]

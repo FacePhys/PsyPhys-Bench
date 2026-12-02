@@ -1,0 +1,15 @@
+name: keye-vl-2.0-30b-a3b
+served_model: Keye-VL-2.0-30B-A3B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 96
+timeout_s: 1800
+retries: 3
+generation: {max_tokens: 16384, temperature: 0, top_k: 1}
+serving:
+  repo: Kwai-Keye/Keye-VL-2.0-30B-A3B
+  revision: 17b6a4978773922d978db36cd529eae676f371e2
+  engine: sglang
+  tp: 2
+  max_model_len: 32768
+  args: [--trust-remote-code, --mem-fraction-static, '0.8', --reasoning-parser, qwen3]

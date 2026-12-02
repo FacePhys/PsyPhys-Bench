@@ -63,8 +63,11 @@ def dataset_draws(per_variant, labels, gen, n):
     return np.array(draws)
 
 
-def state_datasets(items, boots=1000):
-    """items: {(dataset, task): {form: [(target, prediction, subject)]}} in index order (score.state_items)."""
+def state_datasets(items, boots=1000, incomplete=()):
+    """items: {(dataset, task): {form: [(target, prediction, subject)]}} in index order (score.state_items).
+    incomplete: datasets with items not built or predictions missing; scored on what there is, flagged, and kept
+    out of the categories (DAiSEE-balanced follows DAiSEE)."""
+    incomplete = set(incomplete) | ({'DAiSEE-balanced'} if 'DAiSEE' in incomplete else set())
     gen = np.random.default_rng(0)
     datasets, draws = {}, {}
     for (ds, task), by_variant in items.items():
@@ -77,11 +80,13 @@ def state_datasets(items, boots=1000):
         datasets[ds] = dict(task=task, rows=len(per_variant[0]), forms=sorted(by_variant),
                             per_form={v: balanced_accuracy(by_variant[v], labels) for v in sorted(by_variant)},
                             mean_balanced_accuracy=float(np.mean([balanced_accuracy(v, labels) for v in per_variant])),
-                            ci95=[lo, hi], chance=DS_CHANCE[ds], above_chance=lo > DS_CHANCE[ds])
+                            ci95=[lo, hi], chance=DS_CHANCE[ds], above_chance=lo > DS_CHANCE[ds],
+                            complete=ds not in incomplete)
     categories = {}
     for name, members in CATEGORIES.items():
-        if any(ds not in draws for ds in members):
-            categories[name] = dict(value=None, ci95=None, missing=[ds for ds in members if ds not in draws])
+        if any(ds not in draws or ds in incomplete for ds in members):
+            categories[name] = dict(value=None, ci95=None,
+                                    missing=[ds for ds in members if ds not in draws or ds in incomplete])
             continue
         stat = np.mean([draws[ds] for ds in members], axis=0)
         lo, hi = float(np.percentile(stat, 2.5)), float(np.percentile(stat, 97.5))
@@ -94,7 +99,7 @@ def summarize(signal, state):
     out = {}
     if signal:
         for task, key, groups in PERCEPTION:
-            per = {g: signal[g] for g in groups if g in signal and key in signal[g]}
+            per = {g: signal[g] for g in groups if g in signal and key in signal[g] and signal[g].get('complete', True)}
             mean = float(np.mean([e[key] for e in per.values()])) if len(per) == len(groups) else None
             pearson = [e.get('answered_pearson') for e in per.values() if e.get('answered_pearson') is not None]
             out[task] = dict(metric=key, mean=mean, test_sets=len(per),

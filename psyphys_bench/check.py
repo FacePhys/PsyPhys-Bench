@@ -9,7 +9,8 @@ rebuild by one gray level at one pixel (CPU-dependent rounding when the evaluati
 rebuild's hash is accepted.
 Labels: per dataset and task, the canonical label text (lines "item_id<TAB>label" sorted by item_id, numbers with two
 decimals) is hashed and compared with index/label_sha256.json, for the lite split or the full pool, whichever was
-built. Prints one line per dataset/task and writes DATA_DIR/check_report.json.
+built; a partial build of a group is reported but has no checksum to compare. Prints one line per dataset/task,
+writes DATA_DIR/check_report.json, and exits with status 1 if any frame or complete label set differs.
 """
 import argparse
 import collections
@@ -76,23 +77,34 @@ def main():
     by_group = collections.defaultdict(list)
     for iid, i in items.items():
         by_group[f"{i['dataset']}/{i['task']}"].append(iid)
-    report = {}
+    report, differ = {}, 0
     for g in sorted(set(by_group) | set(frames)):
         ids = by_group[g]
         have = [x for x in ids if x in built]
-        entry = dict(frames=dict(frames.get(g, {})), labels_built=len(have), labels_expected=len(ids))
-        for sub, ref in label_ref.get(g, {}).items():          # 'full', and 'lite' (the paper's signal split)
+        refs = label_ref.get(g, {})                              # 'full', and 'lite' (the paper's signal split)
+        entry = dict(frames=dict(frames.get(g, {})), labels_built=len(have),
+                     labels_expected={sub: ref['items'] for sub, ref in refs.items()})
+        labels = 'partial, not compared'
+        for sub, ref in refs.items():
             if len(have) == ref['items']:
                 text = ''.join(sorted(f'{x}\t{fmt(built[x])}\n' for x in have))
-                entry['labels_match'] = f"{sub}: {hashlib.sha256(text.encode()).hexdigest() == ref['sha256']}"
+                entry['labels_match'] = hashlib.sha256(text.encode()).hexdigest() == ref['sha256']
+                entry['labels_compared'] = sub
+                labels = f"{sub} {'match' if entry['labels_match'] else 'DIFFER'}"
                 break
         if bad_frames.get(g):
             entry['frames_differ_examples'] = bad_frames[g][:5]
+        differ += bool(bad_frames.get(g)) or entry.get('labels_match') is False
         report[g] = entry
         f = entry['frames']
+        sizes = ', '.join(f'{sub} {n}' for sub, n in entry['labels_expected'].items())
         print(f"{g:34s} frames {f.get('pixels_equal', 0)}/{f.get('items', 0)} equal   "
-              f"labels {len(have)}/{len(ids)} built, match={entry.get('labels_match', '-')}")
+              f"labels {len(have)} built ({sizes}): {labels}")
     (a.data / 'check_report.json').write_text(json.dumps(report, indent=1) + '\n')
+    print(f'{differ} dataset/task groups differ from the paper' if differ else
+          'every built frame and every complete label set matches the paper')
+    if differ:
+        raise SystemExit(1)
 
 
 if __name__ == '__main__':

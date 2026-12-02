@@ -1,0 +1,24 @@
+name: minicpm-v-4.7-35b-a3b-think
+served_model: MiniCPM-V-4.7-35B-A3B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 128
+timeout_s: 3600
+retries: 3
+generation:
+  max_tokens: 32768
+  temperature: 0.7
+  top_p: 0.95
+  top_k: 100
+  min_p: 0.0
+  presence_penalty: 0.0
+  repetition_penalty: 1.03
+  chat_template_kwargs: {enable_thinking: true}
+serving:
+  repo: OpenBMB/MiniCPM-V-4.7-35B-A3B
+  revision: ebefb64db417c2e8897a9cde3330c4a4c62f6f3b
+  engine: vllm
+  version: 0.32.0
+  tp: 2
+  max_model_len: 65536
+  args: [--reasoning-parser, minicpmv]

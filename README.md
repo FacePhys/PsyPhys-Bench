@@ -217,7 +217,7 @@ a model and scores it.
 ```bash
 pip install -e .        # Python >= 3.10; pins opencv-python-headless==4.10.0.84 for exact pixels
 
-# 1. index (Hugging Face, coming soon) and your dataset folders (docs/DATASETS.md, configs/roots.example.yaml)
+# 1. the index and your dataset folders (docs/DATASETS.md, configs/roots.example.yaml)
 huggingface-cli download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
 
 # 2. build the inputs and labels, then check them against the paper's
@@ -225,19 +225,27 @@ python -m psyphys_bench.build --index psyphys-index/index --roots roots.yaml --o
 python -m psyphys_bench.check --index psyphys-index/index --data psyphys-data
 
 # 3. run a model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API) and score it
-python -m psyphys_bench.eval.infer --model my_model.yaml --index psyphys-index/index --data psyphys-data --out runs/my_model
-python -m psyphys_bench.eval.judge runs/my_model --endpoint http://JUDGE_HOST:PORT/v1     # optional
-python -m psyphys_bench.eval.score runs/my_model --index psyphys-index/index --data psyphys-data
+python -m psyphys_bench.eval.infer --model psyphys_bench/configs/models/qwen3.5-27b.yaml --endpoint http://HOST:PORT/v1 \
+    --index psyphys-index/index --data psyphys-data --out runs/qwen3.5-27b
+python -m psyphys_bench.eval.judge runs/qwen3.5-27b --endpoint http://JUDGE_HOST:PORT/v1   # optional
+python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index --data psyphys-data
 ```
 
 - `build` decodes the frames each item used, crops and resizes them as the evaluation did, and derives the labels:
   heart rate, respiration rate and SpO<sub>2</sub> from the contact sensors, the others from each dataset's own
   annotation files. Datasets without a root are skipped; `--subset full` builds the whole signal pool.
-- `check` compares every frame (pixel hash) and every dataset's labels (checksum) with the paper's.
+- `check` compares every frame (pixel hash) and every dataset's labels (checksum) with the paper's, and exits with
+  status 1 if anything differs.
 - `infer` sends the paper's main-setting requests (`psyphys_bench/configs/prompts/`), three phrasings for every state
   item, and resumes where it stopped. `judge` maps answers the strict parser rejects to an option or a number with a
   text-only model (the paper used gpt-oss-20b, greedy). `score` writes `scores.json` with every test set, the task
   means, the state categories and their subject-bootstrap intervals.
+- `psyphys_bench/configs/models/` holds the configs of the paper's 44 runs: the sampling and thinking settings sent
+  with every request, and how each open model was served (weights revision, vLLM flags). A new model needs one more
+  file in the same format. With one of these configs, the requests are identical to the paper's, byte for byte.
+- A partial build or an interrupted run can be scored: `score` lists what is missing per test set, warns, and leaves
+  every task mean and state category that is incomplete empty, so it never reports a number on fewer items than the
+  paper's.
 
 ## Repository Structure
 
@@ -246,7 +254,7 @@ psyphys_bench/
   build/      ground-truth readers, label rules, frame and image rebuilding, annotation parsers
   check.py    frame and label verification against the published hashes
   eval/       requests (prompts, client), inference, judge, scoring and the paper's summary
-  configs/    prompts, constant-predictor medians, example model configs
+  configs/    prompts, constant-predictor medians, the paper's 44 run configs (models/), a chat template
 docs/DATASETS.md   where to get each dataset and the folder layout the builder expects
 configs/roots.example.yaml
 ```

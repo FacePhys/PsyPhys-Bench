@@ -1,0 +1,16 @@
+name: internvl3.5-241b-a28b
+served_model: InternVL3.5-241B-A28B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 64
+timeout_s: 1800
+retries: 3
+generation: {max_tokens: 1024, temperature: 1.0, top_p: 1.0, top_k: 50}
+serving:
+  repo: OpenGVLab/InternVL3_5-241B-A28B
+  revision: c5e57e0880d4a238bb497295fece9be3c8914e74
+  engine: vllm
+  version: 0.32.0
+  tp: 8
+  max_model_len: 32768
+  args: [--trust-remote-code, --hf-overrides, '{"max_dynamic_patch": 1}']

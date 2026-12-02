@@ -20,4 +20,5 @@ dependencies = [
 include = ["psyphys_bench*"]
 
 [tool.setuptools.package-data]
-psyphys_bench = ["configs/prompts/*.yaml", "configs/models/*.yaml", "configs/constants/*.json"]
+psyphys_bench = ["configs/prompts/*.yaml", "configs/models/*.yaml", "configs/models/README.md", "configs/constants/*.json",
+                 "configs/chat_templates/*.jinja"]

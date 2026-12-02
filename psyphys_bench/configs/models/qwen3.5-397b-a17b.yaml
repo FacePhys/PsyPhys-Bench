@@ -1,0 +1,24 @@
+name: qwen3.5-397b-a17b
+served_model: Qwen3.5-397B-A17B
+endpoints: ['http://localhost:8000/v1']
+max_images: 64
+concurrency_per_endpoint: 24
+timeout_s: 1800
+retries: 3
+generation:
+  max_tokens: 1024
+  temperature: 0.7
+  top_p: 0.8
+  top_k: 20
+  min_p: 0.0
+  presence_penalty: 1.5
+  repetition_penalty: 1.0
+  chat_template_kwargs: {enable_thinking: false}
+serving:
+  repo: Qwen/Qwen3.5-397B-A17B
+  revision: a24651dbee882237c1de0bf324abe2e27f7f4645
+  engine: vllm
+  version: 0.32.0
+  tp: null
+  max_model_len: 32768
+  args: [--reasoning-parser, qwen3]

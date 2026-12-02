@@ -6,7 +6,8 @@ presence_penalty, max_tokens, chat_template_kwargs, ...) are added at the top le
 fingerprint(payload) is the sha256 of the canonical request with every image replaced by the sha256 of its bytes,
 so it does not depend on where the frames are stored.
 `system_prompt: in_user` in the model config (chat templates that reject a system role): the system
-text is sent as the first text part of the first user message instead.
+text is sent as the first text part of the first user message instead. `system_prefix`: text put before the system
+prompt, followed by a blank line (InternVL3.5's thinking mode is switched on by its model card's system prompt).
 
 Response status: ok (finish_reason 'stop' and a non-empty answer) | truncated (finish_reason 'length') |
 empty (anything else) | request_error (transport / HTTP error after the configured retries). The answer text is
@@ -33,9 +34,12 @@ class OpenAIChat:
         self.retries = cfg.get('retries', 3)
         self.key = os.environ[cfg['api_key_env']] if cfg.get('api_key_env') else None
         self.system_in_user = cfg.get('system_prompt') == 'in_user'
+        self.system_prefix = cfg.get('system_prefix')
 
     def payload(self, messages):
         """(payload, fingerprint) for internal messages."""
+        if self.system_prefix and messages and messages[0]['role'] == 'system':
+            messages = [dict(messages[0], content=f"{self.system_prefix}\n\n{messages[0]['content']}"), *messages[1:]]
         if self.system_in_user and messages and messages[0]['role'] == 'system':
             user = messages[1]
             messages = [dict(user, content=[{'type': 'text', 'text': messages[0]['content']}, *user['content']]),

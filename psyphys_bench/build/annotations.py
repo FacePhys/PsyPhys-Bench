@@ -155,4 +155,4 @@ BUILDERS = {('DFEW', 'visual_emotion'): dfew, ('MAFW', 'visual_emotion'): mafw,
             ('MMPD', 'exercise_phase'): mmpd_exercise, ('DAiSEE', 'engagement'): daisee,
             ('UTA-RLDD', 'drowsiness'): uta_rldd, ('DROZY', 'drowsiness'): drozy, ('DMD', 'road_attention'): dmd}
 KEY_SUFFIXES = {'ColumbiaGaze': ('.jpg',), 'CEW': ('.jpg',), 'ZJU-Eyeblink': ('.jpg',), 'UTA-RLDD': ('.mp4', '.mov'),
-                'MMPD': ('.mat',)}
+                'MMPD': ('.mat',), 'SUMS': ('.avi',)}

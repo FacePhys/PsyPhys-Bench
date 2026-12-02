@@ -1,7 +1,11 @@
 """Run a model on PsyPhys-Bench through an OpenAI-compatible chat API (vLLM, SGLang, or a provider's endpoint).
 
-    python -m psyphys_bench.eval.infer --model configs/models/example.yaml --index INDEX_DIR --data DATA_DIR \
-        --out RUN_DIR [--tier signal|state|all] [--subset lite|full] [--limit-per-group N] [--dry-run]
+    python -m psyphys_bench.eval.infer --model psyphys_bench/configs/models/qwen3.5-27b.yaml \
+        --endpoint http://HOST:PORT/v1 --index INDEX_DIR --data DATA_DIR --out RUN_DIR
+        [--tier signal|state|vv100|all] [--subset lite|full] [--limit-per-group N] [--dry-run]
+
+--model is one of the paper's run configs (psyphys_bench/configs/models/, README there) or your own in that format;
+--endpoint (repeatable) replaces the config's endpoints.
 
 Requests are the paper's main setting: timestamped frames as an image list ('<t seconds>' before each frame), the
 prompts of configs/prompts/signal.yaml (signal tier, one form) and state.yaml (state tier, three
@@ -23,6 +27,12 @@ from psyphys_bench.eval import client as client_mod, data, prompts
 from psyphys_bench.eval.schema import Frames
 
 STYLES = {'signal': 'signal', 'state': 'state', 'vv100': 'signal'}
+
+
+def tier_config(cfg, tier):
+    """The config for one tier: `generation_by_tier[tier]` (vv100: the signal tier's) merged over `generation`."""
+    extra = (cfg.get('generation_by_tier') or {}).get(STYLES[tier], {})
+    return dict(cfg, generation={**(cfg.get('generation') or {}), **extra})
 
 
 def plan(tier, args, style):
@@ -105,7 +115,8 @@ def run_tier(tier, args, cfg, chat):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('--model', type=Path, required=True, help='model config (see configs/models/example.yaml)')
+    ap.add_argument('--model', type=Path, required=True, help='model config (psyphys_bench/configs/models/)')
+    ap.add_argument('--endpoint', action='append', help='OpenAI-compatible base URL; replaces the config\'s endpoints')
     ap.add_argument('--index', type=Path, required=True)
     ap.add_argument('--data', type=Path, required=True)
     ap.add_argument('--out', type=Path, required=True)
@@ -117,11 +128,13 @@ def main():
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     cfg = yaml.safe_load(args.model.read_text())
-    chat = client_mod.OpenAIChat(cfg)
+    if args.endpoint:
+        cfg['endpoints'] = args.endpoint
     if not args.dry_run:
-        chat.check()
+        client_mod.OpenAIChat(cfg).check()
     for tier in (['signal', 'state'] if args.tier == 'all' else [args.tier]):
-        run_tier(tier, args, cfg, chat)
+        tcfg = tier_config(cfg, tier)
+        run_tier(tier, args, tcfg, client_mod.OpenAIChat(tcfg))
 
 
 if __name__ == '__main__':

@@ -12,11 +12,15 @@ judge.jsonl (psyphys_bench.eval.judge). Writes RUN_DIR/scores.json:
   summary  the paper's numbers (psyphys_bench.eval.summary)
 The rules are the paper's: an answer the parser cannot read goes to the judge's verdict when there is one, and an
 unusable answer counts as wrong (categories) or takes the constant predictor's value (rates).
+Items that were not built, or have no prediction, are left out and counted: every test set reports `not_built`,
+`missing_predictions` and `complete`, and a task mean or state category is given only when all its test sets are
+complete (otherwise null). Incomplete test sets are also printed as warnings.
 """
 import argparse
 import collections
 import json
 import random
+import sys
 from pathlib import Path
 
 from psyphys_bench.eval import answers, data, metrics, summary
@@ -92,18 +96,23 @@ def signal_group(ds, task, items, phys, const):
     return entry
 
 
-def score_signal(run_dir, samples):
+def score_signal(run_dir, samples, not_built):
     records, judged = latest_records(run_dir / 'predictions.jsonl'), read_judge(run_dir)
     phys, const = constants()
     groups, missing = collections.defaultdict(list), collections.Counter()
     for s in samples:
         rec = records.get(f'{s.sample_id}:default')
         if rec is None:
-            missing[s.dataset] += 1
+            missing[f'{s.dataset}/{s.task}'] += 1
             continue
         groups[(s.dataset, s.task)].append((dict(target=s.target, subject=s.subject, index_id=s.source_id),
                                             *parsed(rec, judged)))
-    results = {f'{ds}/{task}': signal_group(ds, task, items, phys, const) for (ds, task), items in groups.items()}
+    results = {}
+    for (ds, task), items in groups.items():
+        g = f'{ds}/{task}'
+        results[g] = signal_group(ds, task, items, phys, const)
+        results[g].update(not_built=not_built.get(g, 0), missing_predictions=missing.get(g, 0),
+                          complete=not not_built.get(g) and not missing.get(g))
     return results, dict(missing)
 
 
@@ -116,7 +125,7 @@ def state_items(run_dir, samples):
         for variant in VARIANTS['state']:
             rec = records.get(f'{s.sample_id}:{variant}')
             if rec is None:
-                missing[s.dataset] += 1
+                missing[f'{s.dataset}/{s.task}'] += 1
                 continue
             status, value = parsed(rec, judged)
             item = (s.target[s.task], value if status == 'valid' else None, s.subject)
@@ -135,19 +144,25 @@ def main():
     ap.add_argument('--datasets', nargs='*', help='score only these datasets (default: all, every item must be built)')
     a = ap.parse_args()
     out = {}
-    if (a.run_dir / 'signal' / 'predictions.jsonl').exists():
-        sig = data.load(a.index, a.data, 'signal', 'lite', with_frames=False, datasets=a.datasets)
-        out['signal'], out['signal_missing'] = score_signal(a.run_dir / 'signal', sig)
-    if (a.run_dir / 'state' / 'predictions.jsonl').exists():
-        st = data.load(a.index, a.data, 'state', with_frames=False, datasets=a.datasets)
-        items, out['state_missing'] = state_items(a.run_dir / 'state', st)
-        out['state'] = summary.state_datasets(items, a.boots)
-    if (a.run_dir / 'vv100' / 'predictions.jsonl').exists():          # VitalVideos subset from the vv100 videos
-        vv = data.load(a.index, a.data, 'vv100', with_frames=False)
-        out['vv100'], out['vv100_missing'] = score_signal(a.run_dir / 'vv100', vv)
+    for tier in ('signal', 'state', 'vv100'):                        # vv100: VitalVideos subset from the vv100 videos
+        if not (a.run_dir / tier / 'predictions.jsonl').exists():
+            continue
+        samples = data.load(a.index, a.data, tier, 'lite', with_frames=False, datasets=a.datasets, built_only=True)
+        out[f'{tier}_not_built'] = not_built = dict(data.load.skipped)
+        if tier == 'state':
+            items, out['state_missing'] = state_items(a.run_dir / tier, samples)
+            incomplete = {g.split('/')[0] for g in (*not_built, *out['state_missing'])}
+            out['state'] = summary.state_datasets(items, a.boots, incomplete)
+        else:
+            out[tier], out[f'{tier}_missing'] = score_signal(a.run_dir / tier, samples, not_built)
     out['summary'] = summary.summarize(out.get('signal'), out.get('state'))
     (a.run_dir / 'scores.json').write_text(json.dumps(out, indent=1) + '\n')
     print(json.dumps(out['summary'], indent=1))
+    for tier in ('signal', 'state', 'vv100'):
+        not_built, missing = out.get(f'{tier}_not_built', {}), out.get(f'{tier}_missing', {})
+        for g in sorted(set(not_built) | set(missing)):
+            print(f'WARNING {tier} {g}: {not_built.get(g, 0)} items not built, {missing.get(g, 0)} predictions '
+                  'missing; incomplete, left out of the task means and state categories', file=sys.stderr)
 
 
 if __name__ == '__main__':
