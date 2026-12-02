@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</title>
+  <meta name="description" content="PsyPhys-Bench evaluates whether vision-language models read emotion, gaze, eye state, heart rate, respiration and SpO2 from face video, and recognize attention, drowsiness and recent exercise.">
+  <meta property="og:title" content="PsyPhys-Bench">
+  <meta property="og:description" content="Can vision-language models perceive psychological and physiological states from faces? 10,110 test items from 21 public datasets, 30 VLMs.">
+  <meta property="og:image" content="assets/teaser.png">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="inner">
+    <a class="brand" href="#top"><img src="assets/facephys_icon.png" alt="">PsyPhys-Bench</a>
+    <div class="links">
+      <a href="#abstract">Abstract</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#findings">Findings</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#start">Get started</a>
+      <a href="#citation">Citation</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <img class="logo" src="assets/facephys_logo.png" alt="FacePhys">
+  <h1><span>PsyPhys</span>-Bench</h1>
+  <p class="subtitle">Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</p>
+  <p class="authors">
+    <span>Yifei Li<sup>*</sup></span> · <span>Juncheng Yan<sup>*</sup></span> · <span>Naichuan Zheng<sup>*</sup></span> ·
+    <span>Jack Tang<sup>*</sup></span> · <span>Peiyu Wang<sup>*</sup></span> · <span>Mingyu Zhang</span> ·
+    <span>Yiru Zhang</span> · <span>Yuntao Wang</span> · <span>Yuanchun Shi</span>
+  </p>
+  <p class="affil"><b>FacePhys Team</b> &nbsp;·&nbsp; <sup>*</sup>Equal contribution</p>
+  <div class="buttons">
+    <span class="btn ghost">Paper · coming soon</span>
+    <a class="btn" href="https://github.com/FacePhys/PsyPhys-Bench">Code</a>
+    <span class="btn ghost">Index on Hugging Face · coming soon</span>
+    <a class="btn teal" href="#leaderboard">Leaderboard</a>
+    <span class="btn ghost">PsyPhys-VLM · coming later</span>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <div class="figure">
+      <img src="assets/teaser.png" alt="PsyPhys-Bench overview">
+      <p class="caption"><b>PsyPhys-Bench evaluates signal perception and state recognition from faces and upper-body
+        video.</b> Left: the input of each signal (one frame for gaze and eye state, 16 frames for emotion, 10&nbsp;s for
+        heart rate and SpO<sub>2</sub>, 30&nbsp;s for respiration) and the three states that draw on them. Right: scores
+        on the nine tasks. VLMs read emotion and eye state but not physiology; PsyPhys-VLM recovers heart rate and
+        respiration.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">10,110</div><div class="label">test items</div></div>
+      <div class="stat"><div class="num">21</div><div class="label">public datasets</div></div>
+      <div class="stat"><div class="num">9</div><div class="label">tasks in two tiers</div></div>
+      <div class="stat"><div class="num">30</div><div class="label">VLMs, 44 runs</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="abstract">
+  <div class="container">
+    <h2>Abstract</h2>
+    <p class="lead">Vision-language models (VLMs) are increasingly used to infer human states from video. These states
+      show through different cues, from facial expressions of emotion to changes in pulse and breathing after physical
+      exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full
+      range of human states untested. We introduce <b>PsyPhys-Bench</b>, a systematic evaluation of both kinds of
+      cues: <b>10,110 test items from 21 public datasets</b> that cover six facial and physiological signals, with
+      physiological labels from contact sensors, and three states that depend on these signals. Across <b>30 VLMs</b>,
+      emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow
+      the contact sensors (<b>r&nbsp;≤&nbsp;0.17</b>), regardless of model size or thinking mode. States follow the same
+      split: driver attention, which depends on gaze, is judged above chance in nearly every run, while recent
+      exercise, which depends on heart rate, is recognized in almost none. Given the measured heart rate as text,
+      three large VLMs do recognize recent exercise, so the failure lies in perception. The pulse and breathing are
+      present in the input frames but are lost in the visual encoder, whose early layers suppress the small color
+      change of the pulse, and no component before the language model compares neighboring frames.
+      <b>PsyPhys-VLM</b> adds skin-color averaging and frame comparison alongside the encoder of a 2B VLM; on held-out
+      datasets it reaches 4.9&nbsp;bpm on heart rate and recognizes recent exercise from its own readings at 60.9%
+      balanced accuracy, against at most 52.7% for the VLMs.</p>
+  </div>
+</section>
+
+<section id="benchmark">
+  <div class="container">
+    <h2>Two Tiers, Nine Tasks</h2>
+    <div class="table-wrap">
+      <table class="tasks">
+        <thead><tr><th>Tier</th><th>Task</th><th>Test sets</th><th>Label</th><th>Metric</th></tr></thead>
+        <tbody>
+          <tr><td class="tier" rowspan="6">Signal perception</td><td><span class="tag face">facial</span> Emotion</td><td>DFEW, MAFW, CREMA-D (visual, acted), RAVDESS</td><td>dataset annotation</td><td>UAR</td></tr>
+          <tr><td><span class="tag face">facial</span> Gaze direction</td><td>Gaze360, MPIIFaceGaze, Columbia Gaze, RT-GENE</td><td>measured angle → nine regions</td><td>mean recall over regions</td></tr>
+          <tr><td><span class="tag face">facial</span> Eye state</td><td>CEW, RT-BENE, ZJU Eyeblink</td><td>dataset annotation</td><td>balanced accuracy</td></tr>
+          <tr><td><span class="tag phys">physiology</span> Heart rate</td><td>UBFC-rPPG, PURE, COHFACE, MMPD, VitalVideos</td><td>contact BVP, 10&nbsp;s</td><td>subject-macro MAE + Pearson r</td></tr>
+          <tr><td><span class="tag phys">physiology</span> Respiration rate</td><td>COHFACE, SUMS</td><td>respiration belt, 30&nbsp;s</td><td>subject-macro MAE + Pearson r</td></tr>
+          <tr><td><span class="tag phys">physiology</span> SpO<sub>2</sub> <small>(observability control)</small></td><td>PURE, VitalVideos, SUMS</td><td>pulse oximeter, 10&nbsp;s</td><td>subject-macro MAE + Pearson r</td></tr>
+          <tr><td class="tier" rowspan="3">State recognition</td><td><span class="tag state">state</span> Attention</td><td>DMD (driver on the road), DAiSEE (engagement, identity-balanced)</td><td>per-frame gaze annotation / observer ratings</td><td>balanced accuracy</td></tr>
+          <tr><td><span class="tag state">state</span> Drowsiness</td><td>UTA-RLDD, DROZY</td><td>self-report / Karolinska Sleepiness Scale</td><td>balanced accuracy</td></tr>
+          <tr><td><span class="tag state">state</span> Recent exercise</td><td>MMPD</td><td>recorded before / after exercise</td><td>balanced accuracy</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="figure">
+      <img src="assets/benchmark.png" alt="Tasks and test sets">
+      <p class="caption"><b>Tasks and test sets.</b> (a) Six signals and three states over 27 test sets. (b) Items per
+        task in the lite split of the signal tier (7,868 items, at most 400 per test set) and the state tier (2,242
+        items).</p>
+    </div>
+    <h3>Built to measure perception, not habits</h3>
+    <div class="findings">
+      <div class="card"><div class="big">2,007 / 13,454</div><h4>Labels from sensors</h4><p>Heart and respiration rates are recomputed from the raw contact waveforms; quality control removes windows whose sensor is unreliable, disagrees with the device, or whose face is not visible.</p></div>
+      <div class="card"><div class="big">6 fps · PNG</div><h4>Inputs matched to each signal</h4><p>A fixed face crop at 6&nbsp;fps over 10&nbsp;s for the pulse, the head and chest at 2&nbsp;fps over 30&nbsp;s for breathing, lossless frames with timestamps.</p></div>
+      <div class="card"><div class="big">25 of 88</div><h4>Audited for identity shortcuts</h4><p>On DAiSEE's official test set, 25 of 88 distracted clips come from one student; the benchmark pairs every clip within its student and session.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="findings">
+  <div class="container">
+    <h2>Key Findings</h2>
+    <div class="findings">
+      <div class="card"><div class="big">r ≤ 0.17</div><h4>Physiology stays at the constant predictor</h4><p>The best heart-rate error is 15.0&nbsp;bpm against 16.2 for a constant answer, respiration 5.2 against 5.7&nbsp;brpm, whatever the model's size, provider or thinking mode.</p></div>
+      <div class="card"><div class="big">86%</div><h4>Answers come from a prior</h4><p>Qwen3.5-397B answers 72&nbsp;bpm for 86% of heart-rate clips. Rewording, explaining the pulse, or adding labeled examples leaves the answers uncorrelated with the sensor (|r|&nbsp;≤&nbsp;0.33).</p></div>
+      <div class="card"><div class="big">41 vs 3</div><h4>States follow their signals</h4><p>Of 44 runs, 41 judge whether a driver looks at the road above chance; only 3 recognize recent exercise, none by more than 0.03.</p></div>
+      <div class="card"><div class="big">0.53 → 0.72</div><h4>The bottleneck is perception</h4><p>Given the sensor heart rate as text, InternVL3-78B rises from 0.527 to 0.715 on recent exercise; two other large VLMs rise similarly.</p></div>
+      <div class="card"><div class="big">0.85 → ≤ 0.11</div><h4>The encoder loses the pulse</h4><p>A training-free rPPG method reads heart rate from the very frames the VLMs get. A linear decoder reads it from the patch embedding (0.83–0.86) but not after the projector.</p></div>
+      <div class="card"><div class="big">± 0.2 bpm</div><h4>Answers ignore temporal evidence</h4><p>Freezing or shuffling the frames barely changes the answers, and a facial flicker swept from 48 to 108&nbsp;bpm moves no model's mean answer by more than 0.2&nbsp;bpm.</p></div>
+    </div>
+    <div class="figure">
+      <img src="assets/prior.png" alt="Answers from a prior" style="max-width:720px">
+      <p class="caption"><b>Answers from a prior.</b> VLMs answer heart-rate questions with a few habitual values that
+        do not follow the sensor; PsyPhys-VLM follows it on the same clips.</p>
+    </div>
+    <div class="two-col">
+      <div class="figure">
+        <img src="assets/pulse_maps.png" alt="Where the pulse disappears">
+        <p class="caption"><b>Where the pulse disappears.</b> Pulse power per patch through the layers: rPPG
+          specialists keep and strengthen it, VLM encoders flatten it from their first layer (1 = no pulse).</p>
+      </div>
+      <div class="figure">
+        <img src="assets/interventions.png" alt="Changing the visual input">
+        <p class="caption"><b>Changing the visual input.</b> Freezing or shuffling the frames, or imposing a facial
+          flicker or torso sway at a set rate, leaves the answers where they were.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="model">
+  <div class="container">
+    <h2>PsyPhys-VLM <small style="color:var(--muted);font-size:16px">(coming later)</small></h2>
+    <div class="two-col">
+      <div>
+        <p class="lead" style="text-align:left">To test the diagnosis, PsyPhys-VLM keeps the frozen encoder of
+          Qwen3-VL-2B for semantic tasks and adds the two missing operations beside it from the source video: skin color
+          averaged at source resolution, a pixel pathway that differences neighboring face frames, and optical flow over
+          the upper body.</p>
+        <p class="lead" style="text-align:left">On held-out datasets it reads heart rate at <b>4.9&nbsp;bpm</b>
+          (r&nbsp;=&nbsp;0.74) and respiration at <b>1.1&nbsp;brpm</b> (r&nbsp;=&nbsp;0.79). Removing the pixel pathway
+          breaks heart rate and removing the flow breaks respiration, so each rate depends on the operation the analysis
+          assigns to it. From its own readings it recognizes recent exercise at <b>60.9%</b> balanced accuracy.</p>
+      </div>
+      <div class="figure" style="margin-top:0"><img src="assets/psyphys_vlm.png" alt="PsyPhys-VLM"></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="leaderboard">
+  <div class="container">
+    <h2>Leaderboard</h2>
+    <div class="controls">
+      <button class="chip on" data-f="all">All runs</button>
+      <button class="chip" data-f="proprietary">Proprietary (API)</button>
+      <button class="chip" data-f="open">Open-weight</button>
+      <button class="chip" data-f="thinking">Thinking on</button>
+      <button class="chip" data-f="ours">PsyPhys-VLM</button>
+    </div>
+    <div class="table-wrap"><table class="board" id="board"></table></div>
+    <p class="note">Main setting: lite split of the signal tier and the state tier. Click a column to sort. Rates:
+      subject-macro MAE with the mean within-test-set Pearson r in brackets (c: one answer for every item, r undefined).
+      Attention = mean of DMD and identity-balanced DAiSEE; Drowsiness = mean of UTA-RLDD and DROZY. Bold teal: best
+      general VLM per column. Per-dataset results and 95% intervals are in the paper's supplement.</p>
+  </div>
+</section>
+
+<section id="start">
+  <div class="container">
+    <h2>Get Started</h2>
+    <p class="lead" style="text-align:center;margin-bottom:20px">No video, frame or image of any source dataset is
+      redistributed. Request each dataset from its owners; the code rebuilds every input and label from your copies and
+      checks them against what the paper evaluated.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Build and check</h4><p>Decode the frames each item used, crop them as the evaluation did, derive the labels, and compare every frame and label with the paper's.</p></div>
+      <div class="step"><div class="n">2</div><h4>Run a model</h4><p>Any model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API), with the paper's prompts and three phrasings per state question.</p></div>
+      <div class="step"><div class="n">3</div><h4>Score</h4><p>Every test set, the task means, the state categories and subject-bootstrap intervals, by the paper's rules.</p></div>
+    </div>
+    <pre><button class="copy">Copy</button><code><span class="c"># install (Python >= 3.10)</span>
+git clone https://github.com/FacePhys/PsyPhys-Bench && cd PsyPhys-Bench && pip install -e .
+
+<span class="c"># build the inputs and labels from your dataset folders, then check them against the paper's</span>
+python -m psyphys_bench.build --index psyphys-index/index --roots roots.yaml --out psyphys-data
+python -m psyphys_bench.check --index psyphys-index/index --data psyphys-data
+
+<span class="c"># run a model and score it</span>
+python -m psyphys_bench.eval.infer --model my_model.yaml --index psyphys-index/index --data psyphys-data --out runs/my_model
+python -m psyphys_bench.eval.score runs/my_model --index psyphys-index/index --data psyphys-data</code></pre>
+  </div>
+</section>
+
+<section class="alt" id="citation">
+  <div class="container">
+    <h2>Citation</h2>
+    <pre><button class="copy">Copy</button><code>@misc{psyphysbench2026,
+  title  = {{PsyPhys-Bench}: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?},
+  author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
+            Zhang, Mingyu and Zhang, Yiru and Wang, Yuntao and Shi, Yuanchun},
+  year   = {2026},
+  note   = {FacePhys technical report}
+}</code></pre>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/facephys_logo.png" alt="FacePhys">
+  <div>PsyPhys-Bench is for non-commercial research. Every source dataset stays under its own license.</div>
+</footer>
+
+<script src="leaderboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,1062 @@
+{
+ "rows": [
+  {
+   "model": "PsyPhys-VLM (ours)",
+   "group": "ours",
+   "thinking": false,
+   "emotion": 0.563,
+   "eye": 0.916,
+   "gaze": 0.29,
+   "hr": {
+    "mae": 4.86,
+    "r": 0.74
+   },
+   "rr": {
+    "mae": 1.06,
+    "r": 0.79
+   },
+   "spo2": {
+    "mae": 1.71,
+    "r": -0.01
+   },
+   "attention": 0.713,
+   "drowsiness": 0.438,
+   "exercise": 0.609
+  },
+  {
+   "model": "Gemini-4-Argon",
+   "group": "proprietary",
+   "thinking": false,
+   "emotion": 0.532,
+   "eye": 0.896,
+   "gaze": 0.401,
+   "hr": {
+    "mae": 17.06,
+    "r": 0.17
+   },
+   "rr": {
+    "mae": 5.58,
+    "r": 0.12
+   },
+   "spo2": {
+    "mae": 2.21,
+    "r": 0.05
+   },
+   "attention": 0.613,
+   "drowsiness": 0.45,
+   "exercise": 0.392
+  },
+  {
+   "model": "Gemini-3.8-Flash",
+   "group": "proprietary",
+   "thinking": false,
+   "emotion": 0.518,
+   "eye": 0.882,
+   "gaze": 0.321,
+   "hr": {
+    "mae": 14.97,
+    "r": 0.17
+   },
+   "rr": {
+    "mae": 5.67,
+    "r": 0.17
+   },
+   "spo2": {
+    "mae": 2.12,
+    "r": 0.14
+   },
+   "attention": 0.53,
+   "drowsiness": 0.387,
+   "exercise": 0.453
+  },
+  {
+   "model": "Kimi-K3.1-Pro",
+   "group": "proprietary",
+   "thinking": true,
+   "emotion": 0.496,
+   "eye": 0.781,
+   "gaze": 0.212,
+   "hr": {
+    "mae": 15.68,
+    "r": 0.09
+   },
+   "rr": {
+    "mae": 6.15,
+    "r": 0.04
+   },
+   "spo2": {
+    "mae": 2.09,
+    "r": 0.02
+   },
+   "attention": 0.661,
+   "drowsiness": 0.356,
+   "exercise": 0.468
+  },
+  {
+   "model": "Qwen3.8-Max",
+   "group": "proprietary",
+   "thinking": false,
+   "emotion": 0.488,
+   "eye": 0.838,
+   "gaze": 0.319,
+   "hr": {
+    "mae": 15.91,
+    "r": 0.05
+   },
+   "rr": {
+    "mae": 5.9,
+    "r": 0.06
+   },
+   "spo2": {
+    "mae": 2.09,
+    "r": 0.05
+   },
+   "attention": 0.586,
+   "drowsiness": 0.458,
+   "exercise": 0.505
+  },
+  {
+   "model": "Qwen3.5-397B-A17B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.478,
+   "eye": 0.824,
+   "gaze": 0.24,
+   "hr": {
+    "mae": 15.59,
+    "r": 0.1
+   },
+   "rr": {
+    "mae": 6.37,
+    "r": 0.01
+   },
+   "spo2": {
+    "mae": 2.16,
+    "r": 0.02
+   },
+   "attention": 0.57,
+   "drowsiness": 0.448,
+   "exercise": 0.498
+  },
+  {
+   "model": "Seed-2.1-Pro",
+   "group": "proprietary",
+   "thinking": false,
+   "emotion": 0.469,
+   "eye": 0.741,
+   "gaze": 0.186,
+   "hr": {
+    "mae": 16.81,
+    "r": 0.04
+   },
+   "rr": {
+    "mae": 5.67,
+    "r": 0.1
+   },
+   "spo2": {
+    "mae": 2.18,
+    "r": 0.06
+   },
+   "attention": 0.612,
+   "drowsiness": 0.42,
+   "exercise": 0.517
+  },
+  {
+   "model": "Qwen3.5-397B-A17B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.464,
+   "eye": 0.831,
+   "gaze": 0.23,
+   "hr": {
+    "mae": 15.7,
+    "r": 0.1
+   },
+   "rr": {
+    "mae": 6.0,
+    "r": 0.05
+   },
+   "spo2": {
+    "mae": 1.97,
+    "r": 0.11
+   },
+   "attention": 0.566,
+   "drowsiness": 0.38,
+   "exercise": 0.521
+  },
+  {
+   "model": "Qwen3.5-27B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.453,
+   "eye": 0.81,
+   "gaze": 0.233,
+   "hr": {
+    "mae": 16.45,
+    "r": 0.08
+   },
+   "rr": {
+    "mae": 6.64,
+    "r": 0.1
+   },
+   "spo2": {
+    "mae": 2.18,
+    "r": -0.02
+   },
+   "attention": 0.551,
+   "drowsiness": 0.402,
+   "exercise": 0.514
+  },
+  {
+   "model": "Qwen3.6-27B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.452,
+   "eye": 0.829,
+   "gaze": 0.236,
+   "hr": {
+    "mae": 17.18,
+    "r": 0.03
+   },
+   "rr": {
+    "mae": 5.97,
+    "r": 0.02
+   },
+   "spo2": {
+    "mae": 2.12,
+    "r": 0.04
+   },
+   "attention": 0.569,
+   "drowsiness": 0.414,
+   "exercise": 0.496
+  },
+  {
+   "model": "Qwen3.5-27B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.448,
+   "eye": 0.798,
+   "gaze": 0.246,
+   "hr": {
+    "mae": 15.93,
+    "r": 0.08
+   },
+   "rr": {
+    "mae": 6.61,
+    "r": -0.01
+   },
+   "spo2": {
+    "mae": 2.15,
+    "r": -0.02
+   },
+   "attention": 0.551,
+   "drowsiness": 0.436,
+   "exercise": 0.505
+  },
+  {
+   "model": "Qwen3.5-122B-A10B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.447,
+   "eye": 0.827,
+   "gaze": 0.214,
+   "hr": {
+    "mae": 16.29,
+    "r": 0.07
+   },
+   "rr": {
+    "mae": 6.76,
+    "r": 0.03
+   },
+   "spo2": {
+    "mae": 2.1,
+    "r": 0.05
+   },
+   "attention": 0.58,
+   "drowsiness": 0.435,
+   "exercise": 0.515
+  },
+  {
+   "model": "Qwen3.6-27B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.447,
+   "eye": 0.812,
+   "gaze": 0.221,
+   "hr": {
+    "mae": 16.82,
+    "r": 0.03
+   },
+   "rr": {
+    "mae": 6.66,
+    "r": 0.01
+   },
+   "spo2": {
+    "mae": 2.09,
+    "r": -0.03
+   },
+   "attention": 0.576,
+   "drowsiness": 0.435,
+   "exercise": 0.511
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.443,
+   "eye": 0.808,
+   "gaze": 0.22,
+   "hr": {
+    "mae": 16.49,
+    "r": 0.07
+   },
+   "rr": {
+    "mae": 6.07,
+    "r": 0.01
+   },
+   "spo2": {
+    "mae": 2.16,
+    "r": -0.0
+   },
+   "attention": 0.532,
+   "drowsiness": 0.495,
+   "exercise": 0.506
+  },
+  {
+   "model": "DeepSeek-V4.1-Flash",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.438,
+   "eye": 0.821,
+   "gaze": 0.19,
+   "hr": {
+    "mae": 15.85,
+    "r": 0.06
+   },
+   "rr": {
+    "mae": 6.17,
+    "r": 0.0
+   },
+   "spo2": {
+    "mae": 2.16,
+    "r": 0.05
+   },
+   "attention": 0.578,
+   "drowsiness": 0.432,
+   "exercise": 0.49
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.437,
+   "eye": 0.817,
+   "gaze": 0.223,
+   "hr": {
+    "mae": 15.92,
+    "r": 0.05
+   },
+   "rr": {
+    "mae": 5.58,
+    "r": 0.13
+   },
+   "spo2": {
+    "mae": 2.04,
+    "r": 0.11
+   },
+   "attention": 0.569,
+   "drowsiness": 0.374,
+   "exercise": 0.514
+  },
+  {
+   "model": "InternVL3.5-14B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.434,
+   "eye": 0.754,
+   "gaze": 0.186,
+   "hr": {
+    "mae": 17.84,
+    "r": 0.01
+   },
+   "rr": {
+    "mae": 7.81,
+    "r": -0.02
+   },
+   "spo2": {
+    "mae": 2.43,
+    "r": 0.04
+   },
+   "attention": 0.592,
+   "drowsiness": 0.412,
+   "exercise": 0.507
+  },
+  {
+   "model": "Qwen3-VL-30B-A3B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.43,
+   "eye": 0.791,
+   "gaze": 0.181,
+   "hr": {
+    "mae": 17.0,
+    "r": 0.0
+   },
+   "rr": {
+    "mae": 6.68,
+    "r": 0.1
+   },
+   "spo2": {
+    "mae": 2.19,
+    "r": null
+   },
+   "attention": 0.541,
+   "drowsiness": 0.398,
+   "exercise": 0.476
+  },
+  {
+   "model": "Qwen3.5-122B-A10B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.43,
+   "eye": 0.797,
+   "gaze": 0.206,
+   "hr": {
+    "mae": 16.09,
+    "r": 0.04
+   },
+   "rr": {
+    "mae": 6.68,
+    "r": -0.07
+   },
+   "spo2": {
+    "mae": 2.12,
+    "r": 0.03
+   },
+   "attention": 0.614,
+   "drowsiness": 0.436,
+   "exercise": 0.501
+  },
+  {
+   "model": "InternVL3.5-241B-A28B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.429,
+   "eye": 0.856,
+   "gaze": 0.209,
+   "hr": {
+    "mae": 16.49,
+    "r": 0.03
+   },
+   "rr": {
+    "mae": 5.92,
+    "r": -0.08
+   },
+   "spo2": {
+    "mae": 2.07,
+    "r": 0.08
+   },
+   "attention": 0.564,
+   "drowsiness": 0.42,
+   "exercise": 0.506
+  },
+  {
+   "model": "InternVL3.5-241B-A28B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.429,
+   "eye": 0.861,
+   "gaze": 0.206,
+   "hr": {
+    "mae": 16.22,
+    "r": 0.01
+   },
+   "rr": {
+    "mae": 6.42,
+    "r": -0.04
+   },
+   "spo2": {
+    "mae": 2.13,
+    "r": 0.06
+   },
+   "attention": 0.571,
+   "drowsiness": 0.427,
+   "exercise": 0.506
+  },
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.428,
+   "eye": 0.774,
+   "gaze": 0.245,
+   "hr": {
+    "mae": 17.36,
+    "r": -0.03
+   },
+   "rr": {
+    "mae": 7.26,
+    "r": -0.03
+   },
+   "spo2": {
+    "mae": 2.09,
+    "r": 0.0
+   },
+   "attention": 0.555,
+   "drowsiness": 0.44,
+   "exercise": 0.517
+  },
+  {
+   "model": "InternVL3-8B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.425,
+   "eye": 0.793,
+   "gaze": 0.157,
+   "hr": {
+    "mae": 17.74,
+    "r": 0.02
+   },
+   "rr": {
+    "mae": 6.74,
+    "r": -0.02
+   },
+   "spo2": {
+    "mae": 2.54,
+    "r": 0.02
+   },
+   "attention": 0.526,
+   "drowsiness": 0.399,
+   "exercise": 0.505
+  },
+  {
+   "model": "Qwen3.5-9B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.425,
+   "eye": 0.74,
+   "gaze": 0.193,
+   "hr": {
+    "mae": 16.14,
+    "r": 0.05
+   },
+   "rr": {
+    "mae": 6.15,
+    "r": 0.05
+   },
+   "spo2": {
+    "mae": 2.23,
+    "r": 0.01
+   },
+   "attention": 0.561,
+   "drowsiness": 0.441,
+   "exercise": 0.513
+  },
+  {
+   "model": "InternVL3.5-14B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.424,
+   "eye": 0.772,
+   "gaze": 0.191,
+   "hr": {
+    "mae": 15.82,
+    "r": 0.01
+   },
+   "rr": {
+    "mae": 6.34,
+    "r": -0.01
+   },
+   "spo2": {
+    "mae": 2.02,
+    "r": 0.03
+   },
+   "attention": 0.582,
+   "drowsiness": 0.42,
+   "exercise": 0.491
+  },
+  {
+   "model": "InternVL3.5-30B-A3B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.421,
+   "eye": 0.784,
+   "gaze": 0.169,
+   "hr": {
+    "mae": 17.62,
+    "r": -0.04
+   },
+   "rr": {
+    "mae": 6.75,
+    "r": 0.0
+   },
+   "spo2": {
+    "mae": 2.43,
+    "r": -0.02
+   },
+   "attention": 0.58,
+   "drowsiness": 0.461,
+   "exercise": 0.472
+  },
+  {
+   "model": "DeepSeek-V4.1-Flash",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.418,
+   "eye": 0.798,
+   "gaze": 0.217,
+   "hr": {
+    "mae": 16.07,
+    "r": 0.0
+   },
+   "rr": {
+    "mae": 6.51,
+    "r": 0.03
+   },
+   "spo2": {
+    "mae": 2.07,
+    "r": 0.06
+   },
+   "attention": 0.568,
+   "drowsiness": 0.378,
+   "exercise": 0.465
+  },
+  {
+   "model": "InternVL3.5-38B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.418,
+   "eye": 0.814,
+   "gaze": 0.194,
+   "hr": {
+    "mae": 16.87,
+    "r": 0.05
+   },
+   "rr": {
+    "mae": 6.12,
+    "r": -0.0
+   },
+   "spo2": {
+    "mae": 2.19,
+    "r": -0.01
+   },
+   "attention": 0.575,
+   "drowsiness": 0.37,
+   "exercise": 0.512
+  },
+  {
+   "model": "MiniCPM-V-4.7-35B-A3B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.416,
+   "eye": 0.781,
+   "gaze": 0.211,
+   "hr": {
+    "mae": 15.67,
+    "r": 0.11
+   },
+   "rr": {
+    "mae": 5.2,
+    "r": 0.15
+   },
+   "spo2": {
+    "mae": 2.15,
+    "r": -0.01
+   },
+   "attention": 0.548,
+   "drowsiness": 0.455,
+   "exercise": 0.502
+  },
+  {
+   "model": "InternVL3-78B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.415,
+   "eye": 0.844,
+   "gaze": 0.232,
+   "hr": {
+    "mae": 18.39,
+    "r": 0.02
+   },
+   "rr": {
+    "mae": 6.58,
+    "r": 0.05
+   },
+   "spo2": {
+    "mae": 2.39,
+    "r": -0.01
+   },
+   "attention": 0.57,
+   "drowsiness": 0.391,
+   "exercise": 0.527
+  },
+  {
+   "model": "InternVL3-38B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.413,
+   "eye": 0.8,
+   "gaze": 0.218,
+   "hr": {
+    "mae": 18.23,
+    "r": 0.06
+   },
+   "rr": {
+    "mae": 6.47,
+    "r": 0.07
+   },
+   "spo2": {
+    "mae": 2.22,
+    "r": 0.07
+   },
+   "attention": 0.526,
+   "drowsiness": 0.398,
+   "exercise": 0.515
+  },
+  {
+   "model": "Qwen3.6-35B-A3B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.413,
+   "eye": 0.794,
+   "gaze": 0.197,
+   "hr": {
+    "mae": 18.52,
+    "r": 0.04
+   },
+   "rr": {
+    "mae": 5.79,
+    "r": 0.08
+   },
+   "spo2": {
+    "mae": 2.16,
+    "r": 0.02
+   },
+   "attention": 0.573,
+   "drowsiness": 0.383,
+   "exercise": 0.515
+  },
+  {
+   "model": "InternVL3.5-38B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.411,
+   "eye": 0.776,
+   "gaze": 0.189,
+   "hr": {
+    "mae": 16.52,
+    "r": 0.05
+   },
+   "rr": {
+    "mae": 5.66,
+    "r": -0.06
+   },
+   "spo2": {
+    "mae": 2.26,
+    "r": 0.01
+   },
+   "attention": 0.552,
+   "drowsiness": 0.426,
+   "exercise": 0.49
+  },
+  {
+   "model": "Qwen3.5-9B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.402,
+   "eye": 0.802,
+   "gaze": 0.209,
+   "hr": {
+    "mae": 16.11,
+    "r": 0.01
+   },
+   "rr": {
+    "mae": 6.1,
+    "r": 0.07
+   },
+   "spo2": {
+    "mae": 2.3,
+    "r": 0.0
+   },
+   "attention": 0.57,
+   "drowsiness": 0.401,
+   "exercise": 0.509
+  },
+  {
+   "model": "MiniCPM-V-4.7-35B-A3B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.399,
+   "eye": 0.776,
+   "gaze": 0.225,
+   "hr": {
+    "mae": 15.71,
+    "r": 0.09
+   },
+   "rr": {
+    "mae": 5.86,
+    "r": 0.05
+   },
+   "spo2": {
+    "mae": 2.13,
+    "r": -0.06
+   },
+   "attention": 0.557,
+   "drowsiness": 0.392,
+   "exercise": 0.507
+  },
+  {
+   "model": "InternVL3.5-30B-A3B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.389,
+   "eye": 0.795,
+   "gaze": 0.174,
+   "hr": {
+    "mae": 15.95,
+    "r": 0.03
+   },
+   "rr": {
+    "mae": 5.87,
+    "r": -0.04
+   },
+   "spo2": {
+    "mae": 2.12,
+    "r": -0.01
+   },
+   "attention": 0.631,
+   "drowsiness": 0.43,
+   "exercise": 0.494
+  },
+  {
+   "model": "Qwen3-VL-8B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.387,
+   "eye": 0.802,
+   "gaze": 0.177,
+   "hr": {
+    "mae": 18.46,
+    "r": 0.09
+   },
+   "rr": {
+    "mae": 6.85,
+    "r": null
+   },
+   "spo2": {
+    "mae": 2.28,
+    "r": -0.05
+   },
+   "attention": 0.546,
+   "drowsiness": 0.413,
+   "exercise": 0.506
+  },
+  {
+   "model": "Qwen3.5-2B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.385,
+   "eye": 0.713,
+   "gaze": 0.091,
+   "hr": {
+    "mae": 15.71,
+    "r": 0.02
+   },
+   "rr": {
+    "mae": 6.43,
+    "r": -0.02
+   },
+   "spo2": {
+    "mae": 3.89,
+    "r": -0.04
+   },
+   "attention": 0.439,
+   "drowsiness": 0.214,
+   "exercise": 0.261
+  },
+  {
+   "model": "InternVL3-14B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.384,
+   "eye": 0.777,
+   "gaze": 0.183,
+   "hr": {
+    "mae": 16.91,
+    "r": 0.05
+   },
+   "rr": {
+    "mae": 6.72,
+    "r": 0.02
+   },
+   "spo2": {
+    "mae": 2.29,
+    "r": -0.0
+   },
+   "attention": 0.543,
+   "drowsiness": 0.338,
+   "exercise": 0.514
+  },
+  {
+   "model": "LLaVA-OneVision-2-8B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.38,
+   "eye": 0.806,
+   "gaze": 0.177,
+   "hr": {
+    "mae": 20.09,
+    "r": 0.04
+   },
+   "rr": {
+    "mae": 10.06,
+    "r": 0.04
+   },
+   "spo2": {
+    "mae": 2.19,
+    "r": null
+   },
+   "attention": 0.542,
+   "drowsiness": 0.387,
+   "exercise": 0.478
+  },
+  {
+   "model": "InternVL3.5-8B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.379,
+   "eye": 0.791,
+   "gaze": 0.156,
+   "hr": {
+    "mae": 17.79,
+    "r": 0.03
+   },
+   "rr": {
+    "mae": 6.92,
+    "r": 0.08
+   },
+   "spo2": {
+    "mae": 2.48,
+    "r": 0.01
+   },
+   "attention": 0.564,
+   "drowsiness": 0.376,
+   "exercise": 0.521
+  },
+  {
+   "model": "Keye-VL-2.0-30B-A3B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.375,
+   "eye": 0.808,
+   "gaze": 0.208,
+   "hr": {
+    "mae": 16.08,
+    "r": 0.03
+   },
+   "rr": {
+    "mae": 5.87,
+    "r": -0.03
+   },
+   "spo2": {
+    "mae": 2.18,
+    "r": 0.01
+   },
+   "attention": 0.539,
+   "drowsiness": 0.443,
+   "exercise": 0.489
+  },
+  {
+   "model": "Qwen3-VL-2B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.374,
+   "eye": 0.725,
+   "gaze": 0.153,
+   "hr": {
+    "mae": 20.0,
+    "r": -0.03
+   },
+   "rr": {
+    "mae": 6.73,
+    "r": 0.02
+   },
+   "spo2": {
+    "mae": 2.36,
+    "r": -0.03
+   },
+   "attention": 0.533,
+   "drowsiness": 0.39,
+   "exercise": 0.525
+  },
+  {
+   "model": "Molmo2-8B",
+   "group": "open",
+   "thinking": false,
+   "emotion": 0.361,
+   "eye": 0.803,
+   "gaze": 0.227,
+   "hr": {
+    "mae": 15.91,
+    "r": null
+   },
+   "rr": {
+    "mae": 6.86,
+    "r": -0.02
+   },
+   "spo2": {
+    "mae": 2.1,
+    "r": 0.03
+   },
+   "attention": 0.501,
+   "drowsiness": 0.379,
+   "exercise": 0.514
+  },
+  {
+   "model": "InternVL3.5-8B",
+   "group": "open",
+   "thinking": true,
+   "emotion": 0.352,
+   "eye": 0.791,
+   "gaze": 0.188,
+   "hr": {
+    "mae": 16.28,
+    "r": 0.0
+   },
+   "rr": {
+    "mae": 6.96,
+    "r": 0.0
+   },
+   "spo2": {
+    "mae": 2.24,
+    "r": -0.03
+   },
+   "attention": 0.582,
+   "drowsiness": 0.402,
+   "exercise": 0.521
+  }
+ ],
+ "reference": {
+  "model": "Constant predictor / chance",
+  "group": "reference",
+  "thinking": false,
+  "emotion": 0.138,
+  "eye": 0.5,
+  "gaze": 0.125,
+  "hr": {
+   "mae": 16.23,
+   "r": null
+  },
+  "rr": {
+   "mae": 5.7,
+   "r": null
+  },
+  "spo2": {
+   "mae": 1.93,
+   "r": null
+  },
+  "attention": 0.5,
+  "drowsiness": 0.333,
+  "exercise": 0.5
+ }
+}
