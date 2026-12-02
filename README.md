@@ -262,7 +262,7 @@ UTA-RLDD mirror, Gaze360 preprocessing) are in `docs/DATASETS.md`.
 
 ## License
 
-The code is under the MIT License. The index and the labels shipped for CREMA-D, RAVDESS, MPIIFaceGaze, RT-GENE and
+The code is under the Apache License 2.0. The index and the labels shipped for CREMA-D, RAVDESS, MPIIFaceGaze, RT-GENE and
 RT-BENE follow the terms in the Hugging Face dataset card. Every source dataset stays under its own license; use them
 only as their owners permit. PsyPhys-Bench is for non-commercial research and must not be used to identify people or
 to build surveillance systems.
