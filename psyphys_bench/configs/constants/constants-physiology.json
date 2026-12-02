@@ -1,0 +1,33 @@
+{
+ "heart_rate": {
+  "median": 81.94,
+  "windows": 76166,
+  "datasets": [
+   "BHrPPG",
+   "CASTPhys",
+   "CCNU",
+   "EMPD",
+   "LADH",
+   "MCDrPPG",
+   "PhysDrive",
+   "iBVP"
+  ]
+ },
+ "oxygen_saturation": {
+  "median": 97.0,
+  "windows": 15005,
+  "datasets": [
+   "BHrPPG",
+   "LADH",
+   "PhysDrive"
+  ]
+ },
+ "respiration_rate": {
+  "median": 19.99,
+  "windows": 884,
+  "datasets": [
+   "CASTPhys",
+   "LADH"
+  ]
+ }
+}

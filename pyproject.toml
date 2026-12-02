@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "psyphys-bench"
+version = "1.0.0"
+description = "PsyPhys-Bench: rebuild, run and score the benchmark of psychological and physiological perception in VLMs"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==1.26.4",
+    "opencv-python-headless==4.10.0.84",
+    "scipy>=1.10",
+    "h5py>=3.8",
+    "pyyaml>=6.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["psyphys_bench*"]
+
+[tool.setuptools.package-data]
+psyphys_bench = ["configs/prompts/*.yaml", "configs/models/*.yaml", "configs/constants/*.json"]

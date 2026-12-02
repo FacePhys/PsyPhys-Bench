@@ -1,0 +1,23 @@
+# Folder of each source dataset, laid out as its owners distribute it (docs/DATASETS.md). Leave out what you do not
+# have: those datasets are skipped.
+UBFC-rPPG: /data/UBFC-rPPG
+PURE: /data/PURE
+COHFACE: /data/COHFACE
+MMPD: /data/MMPD
+VitalVideo: /data/VitalVideos
+SUMS: /data/SUMS
+DFEW: /data/DFEW
+MAFW: /data/MAFW
+CREMA-D: /data/CREMA-D
+RAVDESS: /data/RAVDESS
+Gaze360: /data/Gaze360-GazeHub
+MPIIFaceGaze: /data/MPIIFaceGaze
+ColumbiaGaze: /data/ColumbiaGaze
+RT-GENE: /data/RT-GENE
+RT-BENE: /data/RT-GENE          # RT-BENE's frames are RT-GENE's no-glasses face crops
+CEW: /data/CEW
+ZJU-Eyeblink: /data/ZJU-Eyeblink
+DAiSEE: /data/DAiSEE
+UTA-RLDD: /data/UTA-RLDD
+DROZY: /data/DROZY
+DMD: /data/DMD

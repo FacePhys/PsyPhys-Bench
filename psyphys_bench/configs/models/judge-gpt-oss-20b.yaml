@@ -1,0 +1,5 @@
+# The text-only judge for answers the parser cannot read (python -m psyphys_bench.eval.judge). It sees an answer and
+# the offered options only. The paper served openai/gpt-oss-20b with vLLM and decoded greedily.
+name: gpt-oss-20b-judge
+served_model: gpt-oss-20b
+generation: {max_tokens: 64, temperature: 0}

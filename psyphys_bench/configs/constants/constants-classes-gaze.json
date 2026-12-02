@@ -1,0 +1,22 @@
+{
+ "majority": {
+  "DFEW/visual_emotion": "neutral",
+  "MAFW/visual_emotion": "sadness",
+  "CREMA-D/acted_emotion": "happy",
+  "CREMA-D/visual_emotion": "neutral",
+  "RAVDESS/acted_emotion": "calm",
+  "eye_state": "open"
+ },
+ "gaze_mean": {
+  "Gaze360": [
+   -0.04525460696728855,
+   0.1649614479953372,
+   -0.9852612553143039
+  ],
+  "pooled": [
+   0.005066007710582549,
+   0.08198956314651036,
+   -0.996620312406345
+  ]
+ }
+}

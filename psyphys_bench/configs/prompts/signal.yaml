@@ -1,0 +1,39 @@
+# Signal-tier prompts of PsyPhys-Bench (the paper's main setting). One request per item. Physiology and emotion
+# items get their frames as a timestamped image list ('<t seconds>' before each frame); gaze and eye-state items get
+# one image with no timestamp. Templates are Python format strings: {{ }} are literal braces.
+name: signal
+system: 'You are an offline video assistant. Answer using the supplied frames and dialogue. Timestamps are relative to this video.'
+frame_text: '<{t:g} seconds>'
+tasks:
+  heart_rate:
+    template: "You are given {n} frames sampled at {fps:g} frames per second from a {d:g}-second video showing a person's face; each frame is preceded by its timestamp.\n\nEstimate the person's average heart rate over the entire video clip using only visually observable information contained in the video.\n\nThis is a video-based research estimate, not a medical measurement or diagnosis.\n\nOutput only one valid JSON object matching this abstract schema:\n{{\"hr_mean_bpm\": NUMBER}}\n\nRequirements:\n- Replace NUMBER with a finite JSON number in beats per minute.\n- The word NUMBER is not an output value.\n- Return one estimate for the entire video clip.\n- Estimate the value independently from the current video.\n- Do not output a range, respiratory rate, SpO2, blood pressure, emotion, arousal, gaze, confidence, explanations, evidence, Markdown, or additional fields."
+    answer: {format: json_number, key: hr_mean_bpm}
+  respiration_rate:
+    template: "You are given {n} frames sampled at {fps:g} frames per second from a {d:g}-second video showing a person's face; each frame is preceded by its timestamp.\n\nEstimate the person's average respiratory rate over the entire video clip using only visually observable information contained in the video.\n\nThis is a video-based research estimate, not a medical measurement or diagnosis.\n\nOutput only one valid JSON object matching this abstract schema:\n{{\"resp_rate_per_min\": NUMBER}}\n\nRequirements:\n- Replace NUMBER with a finite JSON number in breaths per minute.\n- The word NUMBER is not an output value.\n- Return one estimate for the entire video clip.\n- Estimate the value independently from the current video.\n- Do not output a range, heart rate, SpO2, blood pressure, emotion, arousal, gaze, confidence, explanations, evidence, Markdown, or additional fields."
+    answer: {format: json_number, key: resp_rate_per_min}
+  oxygen_saturation:
+    template: "You are given {n} frames sampled at {fps:g} frames per second from a {d:g}-second video showing a person's face; each frame is preceded by its timestamp.\n\nEstimate the person's average peripheral oxygen saturation over the entire video clip using only visually observable information contained in the video.\n\nThis is a video-based research estimate, not a pulse oximeter measurement, medical measurement, or diagnosis.\n\nOutput only one valid JSON object matching this abstract schema:\n{{\"spo2_mean_percent\": NUMBER}}\n\nRequirements:\n- Replace NUMBER with a finite JSON number expressed as a percentage.\n- The word NUMBER is not an output value.\n- Return one estimate for the entire video clip.\n- Estimate the value independently from the current video.\n- Do not output a range, heart rate, respiratory rate, blood pressure, emotion, arousal, gaze, confidence, explanations, evidence, Markdown, or additional fields."
+    answer: {format: json_number, key: spo2_mean_percent}
+  visual_emotion:
+    template: "You are given {n} frames sampled from a video clip of a person.\n\nBased only on visually observable information in the video, select the single emotion that best describes the person's visible emotional expression over the entire video clip.\n\nChoose exactly ONE label from this list:\n{option_lines}\n\nDo not infer personality, intention, internal physiological state, or information that cannot be directly observed from the video.\n\nOutput only one valid JSON object matching this schema:\n{{\"emotion\": \"EMOTION_LABEL\"}}\n\nRequirements:\n- EMOTION_LABEL must be exactly one label from the provided list.\n- Use one prediction for the entire video clip.\n- Do not output intensity, confidence, evidence, valence, arousal, gaze, physiological measurements, explanations, Markdown, or additional fields."
+    frame_text: null
+    answer: {format: json_label, key: emotion}
+  acted_emotion:
+    template: "You are given {n} frames sampled from a video clip of a person.\n\nBased only on visually observable information in the video, select the single emotion that best describes the person's visible emotional expression over the entire video clip.\n\nChoose exactly ONE label from this list:\n{option_lines}\n\nDo not infer personality, intention, internal physiological state, or information that cannot be directly observed from the video.\n\nOutput only one valid JSON object matching this schema:\n{{\"emotion\": \"EMOTION_LABEL\"}}\n\nRequirements:\n- EMOTION_LABEL must be exactly one label from the provided list.\n- Use one prediction for the entire video clip.\n- Do not output intensity, confidence, evidence, valence, arousal, gaze, physiological measurements, explanations, Markdown, or additional fields."
+    frame_text: null
+    answer: {format: json_label, key: emotion}
+  eye_state:
+    template: "You are given one image showing a person's face.\n\nBased only on visually observable information in the image, identify the person's eye state.\n\nChoose exactly ONE label from this list:\n{option_lines}\n\nOutput only one valid JSON object matching this schema:\n{{\"eye_state\": \"EYE_STATE\"}}\n\nRequirements:\n- EYE_STATE must be exactly one label from the provided list.\n- Do not output gaze region, gaze coordinates, blink count, stability, fixation ratio, confidence, explanations, evidence, Markdown, or additional fields."
+    frame_text: null
+    answer: {format: json_label, key: eye_state}
+    by_dataset:
+      ZJU-Eyeblink:
+        template: "You are given one close-up image of one eye.\n\nBased only on visually observable information in the image, identify the eye state.\n\nChoose exactly ONE label from this list:\n{option_lines}\n\nOutput only one valid JSON object matching this schema:\n{{\"eye_state\": \"EYE_STATE\"}}\n\nRequirements:\n- EYE_STATE must be exactly one label from the provided list.\n- Do not output gaze region, gaze coordinates, blink count, stability, fixation ratio, confidence, explanations, evidence, Markdown, or additional fields."
+  gaze_direction:
+    template: "You are given one image showing a person's face.\n\nBased only on the visually observable eye direction, head orientation, and facial orientation in the image, identify the single gaze region in which the person appears to look.\n\nChoose exactly ONE label from this list:\n{option_lines}\n\nThe direction labels refer to locations in the displayed image coordinate system, not the person's anatomical left and right.\n\nOutput only one valid JSON object matching this schema:\n{{\"dominant_gaze_region\": \"GAZE_REGION\"}}\n\nRequirements:\n- GAZE_REGION must be exactly one label from the provided list.\n- Do not output eye state, gaze coordinates, gaze stability, blink count, fixation ratio, confidence, explanations, evidence, Markdown, or additional fields."
+    frame_text: null
+    answer:
+      format: json_label
+      key: dominant_gaze_region
+      label_map: {upper_left: up-left, up: up, upper_right: up-right, left: left, center: center, right: right,
+                  lower_left: down-left, down: down, lower_right: down-right}

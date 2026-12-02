@@ -1,0 +1,148 @@
+# State-tier prompts of PsyPhys-Bench (the paper's main setting). Every item is asked in three forms and the scores
+# are averaged: 'default' (state the visible evidence, then the JSON answer), 'reversed' (the same with the options in
+# reverse order) and 'direct' (JSON only). Long recordings are sampled in bursts, so the prompt gives timestamps rather
+# than a frame rate. Templates are Python format strings: {{ }} are literal braces.
+name: state
+system: 'You are an offline video assistant. Answer using the supplied frames and dialogue. Timestamps are relative to this video.'
+frame_text: '<{t:g} seconds>'
+tasks:
+  exercise_phase:
+    template: |-
+      You are given {n} frames from a {d:g}-second video of one person; each frame is preceded by its timestamp in seconds.
+
+      Based only on visually observable information in the video, decide whether the video was recorded before exercise or after exercise.
+
+      Choose exactly ONE label from this list:
+      {option_lines}
+
+      First state the visible evidence in one or two sentences. Then output one valid JSON object matching this schema:
+      {{"exercise_phase": "LABEL"}}
+
+      Requirements:
+      - LABEL must be exactly one label from the provided list.
+      - Output the JSON object last, on a line of its own.
+      - Do not output confidence, Markdown around the JSON, or additional fields.
+    answer: {format: json_label, key: exercise_phase}
+    variants:
+      default: {}
+      reversed: {option_order: reversed}
+      direct:
+        template: |-
+          You are given {n} frames from a {d:g}-second video of one person; each frame is preceded by its timestamp in seconds.
+
+          Based only on visually observable information in the video, decide whether the video was recorded before exercise or after exercise.
+
+          Choose exactly ONE label from this list:
+          {option_lines}
+
+          Output only one valid JSON object matching this schema:
+          {{"exercise_phase": "LABEL"}}
+
+          Requirements:
+          - LABEL must be exactly one label from the provided list.
+          - Do not output confidence, explanations, evidence, Markdown, or additional fields.
+  drowsiness:
+    template: |-
+      You are given {n} frames from a {d:g}-second video of one person; each frame is preceded by its timestamp in seconds.
+
+      Based only on visually observable information in the video, decide how alert the person looks.
+
+      Choose exactly ONE label from this list:
+      {option_lines}
+
+      First state the visible evidence in one or two sentences. Then output one valid JSON object matching this schema:
+      {{"drowsiness": "LABEL"}}
+
+      Requirements:
+      - LABEL must be exactly one label from the provided list.
+      - Output the JSON object last, on a line of its own.
+      - Do not output confidence, Markdown around the JSON, or additional fields.
+    answer: {format: json_label, key: drowsiness}
+    variants:
+      default: {}
+      reversed: {option_order: reversed}
+      direct:
+        template: |-
+          You are given {n} frames from a {d:g}-second video of one person; each frame is preceded by its timestamp in seconds.
+
+          Based only on visually observable information in the video, decide how alert the person looks.
+
+          Choose exactly ONE label from this list:
+          {option_lines}
+
+          Output only one valid JSON object matching this schema:
+          {{"drowsiness": "LABEL"}}
+
+          Requirements:
+          - LABEL must be exactly one label from the provided list.
+          - Do not output confidence, explanations, evidence, Markdown, or additional fields.
+  engagement:
+    template: |-
+      You are given {n} frames from a {d:g}-second video of one person; each frame is preceded by its timestamp in seconds.
+
+      Based only on visually observable information in the video, decide whether the person is engaged in the current activity or distracted from it.
+
+      Choose exactly ONE label from this list:
+      {option_lines}
+
+      First state the visible evidence in one or two sentences. Then output one valid JSON object matching this schema:
+      {{"engagement": "LABEL"}}
+
+      Requirements:
+      - LABEL must be exactly one label from the provided list.
+      - Output the JSON object last, on a line of its own.
+      - Do not output confidence, Markdown around the JSON, or additional fields.
+    answer: {format: json_label, key: engagement}
+    variants:
+      default: {}
+      reversed: {option_order: reversed}
+      direct:
+        template: |-
+          You are given {n} frames from a {d:g}-second video of one person; each frame is preceded by its timestamp in seconds.
+
+          Based only on visually observable information in the video, decide whether the person is engaged in the current activity or distracted from it.
+
+          Choose exactly ONE label from this list:
+          {option_lines}
+
+          Output only one valid JSON object matching this schema:
+          {{"engagement": "LABEL"}}
+
+          Requirements:
+          - LABEL must be exactly one label from the provided list.
+          - Do not output confidence, explanations, evidence, Markdown, or additional fields.
+  road_attention:
+    template: |-
+      You are given {n} frames from a {d:g}-second video of one person driving; each frame is preceded by its timestamp in seconds.
+
+      Based only on visually observable information in the video, decide whether the driver's attention is on the road or away from it.
+
+      Choose exactly ONE label from this list:
+      {option_lines}
+
+      First state the visible evidence in one or two sentences. Then output one valid JSON object matching this schema:
+      {{"road_attention": "LABEL"}}
+
+      Requirements:
+      - LABEL must be exactly one label from the provided list.
+      - Output the JSON object last, on a line of its own.
+      - Do not output confidence, Markdown around the JSON, or additional fields.
+    answer: {format: json_label, key: road_attention}
+    variants:
+      default: {}
+      reversed: {option_order: reversed}
+      direct:
+        template: |-
+          You are given {n} frames from a {d:g}-second video of one person driving; each frame is preceded by its timestamp in seconds.
+
+          Based only on visually observable information in the video, decide whether the driver's attention is on the road or away from it.
+
+          Choose exactly ONE label from this list:
+          {option_lines}
+
+          Output only one valid JSON object matching this schema:
+          {{"road_attention": "LABEL"}}
+
+          Requirements:
+          - LABEL must be exactly one label from the provided list.
+          - Do not output confidence, explanations, evidence, Markdown, or additional fields.
