@@ -31,12 +31,7 @@
   <img class="logo" src="assets/facephys_logo.png" alt="FacePhys">
   <h1><span>PsyPhys</span>-Bench</h1>
   <p class="subtitle">Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</p>
-  <p class="authors">
-    <span>Yifei Li<sup>*</sup></span> · <span>Juncheng Yan<sup>*</sup></span> · <span>Naichuan Zheng<sup>*</sup></span> ·
-    <span>Jack Tang<sup>*</sup></span> · <span>Peiyu Wang<sup>*</sup></span> · <span>Mingyu Zhang</span> ·
-    <span>Yiru Zhang</span> · <span>Yuntao Wang</span> · <span>Yuanchun Shi</span>
-  </p>
-  <p class="affil"><b>FacePhys Team</b> &nbsp;·&nbsp; <sup>*</sup>Equal contribution</p>
+  <p class="team">FacePhys-Team</p>
   <div class="buttons">
     <span class="btn ghost">Paper · coming soon</span>
     <a class="btn" href="https://github.com/FacePhys/PsyPhys-Bench">Code</a>
@@ -204,19 +199,21 @@
       checks them against what the paper evaluated.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h4>Build and check</h4><p>Decode the frames each item used, crop them as the evaluation did, derive the labels, and compare every frame and label with the paper's.</p></div>
-      <div class="step"><div class="n">2</div><h4>Run a model</h4><p>Any model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API), with the paper's prompts and three phrasings per state question.</p></div>
+      <div class="step"><div class="n">2</div><h4>Run a model</h4><p>Any model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API), with the paper's prompts and three phrasings per state question. The configs of the paper's 44 runs are included.</p></div>
       <div class="step"><div class="n">3</div><h4>Score</h4><p>Every test set, the task means, the state categories and subject-bootstrap intervals, by the paper's rules.</p></div>
     </div>
     <pre><button class="copy">Copy</button><code><span class="c"># install (Python >= 3.10)</span>
 git clone https://github.com/FacePhys/PsyPhys-Bench && cd PsyPhys-Bench && pip install -e .
+huggingface-cli download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
 
 <span class="c"># build the inputs and labels from your dataset folders, then check them against the paper's</span>
 python -m psyphys_bench.build --index psyphys-index/index --roots roots.yaml --out psyphys-data
 python -m psyphys_bench.check --index psyphys-index/index --data psyphys-data
 
 <span class="c"># run a model and score it</span>
-python -m psyphys_bench.eval.infer --model my_model.yaml --index psyphys-index/index --data psyphys-data --out runs/my_model
-python -m psyphys_bench.eval.score runs/my_model --index psyphys-index/index --data psyphys-data</code></pre>
+python -m psyphys_bench.eval.infer --model psyphys_bench/configs/models/qwen3.5-27b.yaml --endpoint http://HOST:PORT/v1 \
+    --index psyphys-index/index --data psyphys-data --out runs/qwen3.5-27b
+python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index --data psyphys-data</code></pre>
   </div>
 </section>
 
@@ -230,6 +227,18 @@ python -m psyphys_bench.eval.score runs/my_model --index psyphys-index/index --d
   year   = {2026},
   note   = {FacePhys technical report}
 }</code></pre>
+  </div>
+</section>
+
+<section id="authors">
+  <div class="container">
+    <h2>Authors</h2>
+    <p class="authors">
+      <span>Yifei Li<sup>*</sup></span> · <span>Juncheng Yan<sup>*</sup></span> · <span>Naichuan Zheng<sup>*</sup></span> ·
+      <span>Jack Tang<sup>*</sup></span> · <span>Peiyu Wang<sup>*</sup></span> · <span>Mingyu Zhang</span> ·
+      <span>Yiru Zhang</span> · <span>Yuntao Wang</span> · <span>Yuanchun Shi</span>
+    </p>
+    <p class="affil"><sup>*</sup>Equal contribution</p>
   </div>
 </section>
 

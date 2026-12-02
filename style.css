@@ -191,3 +191,8 @@ footer img { height: 26px; margin: 0 auto 10px; opacity: 0.9; }
   .carousel .slide { padding: 16px 40px 12px; }
   .carousel .frame { height: 240px; }
 }
+
+/* hero team line; author list at the end of the page */
+.hero .team { font-size: 19px; font-weight: 700; margin: 0 0 22px; }
+#authors { text-align: center; }
+#authors .affil { margin-bottom: 0; }
