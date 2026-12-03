@@ -39,7 +39,6 @@
     <a class="btn" href="https://github.com/FacePhys/PsyPhys-Bench">Code</a>
     <a class="btn" href="https://huggingface.co/datasets/FacePhys/PsyPhys-Bench">Index on Hugging Face</a>
     <a class="btn teal" href="#leaderboard">Leaderboard</a>
-    <span class="btn ghost">PsyPhys-VLM · coming later</span>
   </div>
 </header>
 
@@ -50,8 +49,7 @@
       <p class="caption"><b>PsyPhys-Bench evaluates signal perception and state recognition from faces and upper-body
         video.</b> Left: the input of each signal (one frame for gaze and eye state, 16 frames for emotion, 10&nbsp;s for
         heart rate and SpO<sub>2</sub>, 30&nbsp;s for respiration) and the three states that draw on them. Right: scores
-        on the nine tasks. VLMs read emotion and eye state but not physiology; PsyPhys-VLM recovers heart rate and
-        respiration.</p>
+        on the nine tasks. VLMs read emotion and eye state but not physiology.</p>
     </div>
     <div class="stats">
       <div class="stat"><div class="num">10,110</div><div class="label">test items</div></div>
@@ -153,25 +151,8 @@
       <button class="arrow next" aria-label="Next figure">&#8250;</button>
       <div class="dots"></div>
     </div>
-  </div>
-</section>
-
-<section id="model">
-  <div class="container">
-    <h2>PsyPhys-VLM <small style="color:var(--muted);font-size:16px">(coming later)</small></h2>
-    <div class="model-row">
-      <div class="model-text">
-        <p class="lead" style="text-align:left">To test the diagnosis, PsyPhys-VLM keeps the frozen encoder of
-          Qwen3-VL-2B for semantic tasks and adds the two missing operations beside it from the source video: skin color
-          averaged at source resolution, a pixel pathway that differences neighboring face frames, and optical flow over
-          the upper body.</p>
-        <p class="lead" style="text-align:left">On held-out datasets it reads heart rate at <b>4.9&nbsp;bpm</b>
-          (r&nbsp;=&nbsp;0.74) and respiration at <b>1.1&nbsp;brpm</b> (r&nbsp;=&nbsp;0.79). Removing the pixel pathway
-          breaks heart rate and removing the flow breaks respiration, so each rate depends on the operation the analysis
-          assigns to it. From its own readings it recognizes recent exercise at <b>60.9%</b> balanced accuracy.</p>
-      </div>
-      <div class="model-fig"><img src="assets/psyphys_vlm.png" alt="PsyPhys-VLM"></div>
-    </div>
+    <p class="note">The paper also tests this diagnosis with PsyPhys-VLM, a 2B VLM that adds skin-color averaging
+      and frame comparison beside its encoder; it will be released later.</p>
   </div>
 </section>
 
@@ -183,13 +164,12 @@
       <button class="chip" data-f="proprietary">Proprietary (API)</button>
       <button class="chip" data-f="open">Open-weight</button>
       <button class="chip" data-f="thinking">Thinking on</button>
-      <button class="chip" data-f="ours">PsyPhys-VLM</button>
     </div>
     <div class="table-wrap"><table class="board" id="board"></table></div>
     <p class="note">Main setting: lite split of the signal tier and the state tier. Click a column to sort. Rates:
       subject-macro MAE with the mean within-test-set Pearson r in brackets (c: one answer for every item, r undefined).
-      Attention = mean of DMD and identity-balanced DAiSEE; Drowsiness = mean of UTA-RLDD and DROZY. Bold teal: best
-      general VLM per column. Per-dataset results and 95% intervals are in the paper's supplement.</p>
+      Attention = mean of DMD and identity-balanced DAiSEE; Drowsiness = mean of UTA-RLDD and DROZY. Bold teal: best per
+      column. Per-dataset results and 95% intervals are in the paper's supplement.</p>
   </div>
 </section>
 

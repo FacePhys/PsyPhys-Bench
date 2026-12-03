@@ -33,10 +33,9 @@
   function render() {
     const rows = data.rows.filter(r => filter === 'all' || r.group === filter ||
       (filter === 'thinking' && r.thinking));
-    const vlms = data.rows.filter(r => r.group !== 'ours');
     const best = {};
     COLS.forEach(c => {
-      const vals = vlms.map(r => value(r, c)).filter(v => v !== null);
+      const vals = data.rows.map(r => value(r, c)).filter(v => v !== null);
       best[c.key] = c.better === 'high' ? Math.max(...vals) : Math.min(...vals);
     });
     const col = COLS.find(c => c.key === sortKey);

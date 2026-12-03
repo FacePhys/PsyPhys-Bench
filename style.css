@@ -119,7 +119,6 @@ table.board th { background: var(--ink); color: #fff; font-weight: 600; cursor: 
 table.board th.group-sig { background: #2f3d48; }
 table.board th:first-child, table.board td:first-child { text-align: left; }
 table.board th .arrow { opacity: 0.6; font-size: 11px; margin-left: 3px; }
-table.board tr.ours td { background: var(--teal-soft); font-weight: 700; }
 table.board tr.reference td { background: #f3f3f3; font-style: italic; color: var(--muted); }
 table.board td .r { color: var(--muted); font-size: 12.5px; margin-left: 3px; }
 table.board td.best { color: var(--teal-dark); font-weight: 800; }
@@ -178,16 +177,7 @@ footer img { height: 26px; margin: 0 auto 10px; opacity: 0.9; }
 .carousel .dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #c9d3d8; cursor: pointer; }
 .carousel .dots button.on { background: var(--teal); width: 24px; border-radius: 5px; }
 
-/* model section: the diagram is no taller than the text beside it */
-.model-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: stretch; }
-.model-text .lead + .lead { margin-top: 14px; }
-.model-fig { position: relative; min-height: 220px; }             /* the row's height comes from the text */
-.model-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; }
-
 @media (max-width: 860px) {
-  .model-row { grid-template-columns: 1fr; }
-  .model-fig { min-height: 0; }
-  .model-fig img { position: static; height: auto; }
   .carousel .slide { padding: 16px 40px 12px; }
   .carousel .frame { height: 240px; }
 }

@@ -1,29 +1,6 @@
 {
  "rows": [
   {
-   "model": "PsyPhys-VLM (ours)",
-   "group": "ours",
-   "thinking": false,
-   "emotion": 0.563,
-   "eye": 0.916,
-   "gaze": 0.29,
-   "hr": {
-    "mae": 4.86,
-    "r": 0.74
-   },
-   "rr": {
-    "mae": 1.06,
-    "r": 0.79
-   },
-   "spo2": {
-    "mae": 1.71,
-    "r": -0.01
-   },
-   "attention": 0.713,
-   "drowsiness": 0.438,
-   "exercise": 0.609
-  },
-  {
    "model": "Gemini-4-Argon",
    "group": "proprietary",
    "thinking": false,
