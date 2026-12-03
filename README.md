@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/Paper-coming_soon-00A19F" alt="Paper"/>
   <a href="https://github.com/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github" alt="Code"/></a>
   <a href="https://huggingface.co/datasets/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Index-Hugging_Face-00A19F" alt="Hugging Face index"/></a>
-  <img src="https://img.shields.io/badge/%F0%9F%8C%90_Project_Page-coming_soon-00A19F" alt="Project page"/>
+  <a href="https://facephys.github.io/PsyPhys-Bench/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Project_Page-PsyPhys--Bench-00A19F" alt="Project page"/></a>
   <img src="https://img.shields.io/badge/Model-coming_later-lightgrey" alt="Model"/>
 </p>
 
@@ -208,6 +208,47 @@ and 95% intervals are in the paper's supplement.
 
 </details>
 
+## Benchmark Index on Hugging Face
+
+The index is at **[huggingface.co/datasets/FacePhys/PsyPhys-Bench](https://huggingface.co/datasets/FacePhys/PsyPhys-Bench)**. It lists every test item and how to rebuild it; it
+contains no video, frame or image.
+
+| File | Content |
+| --- | --- |
+| `index/signal.jsonl` | signal tier: 120,430 items; `"lite": true` marks the 7,868 of the main evaluation |
+| `index/state.jsonl` | state tier: 3,850 items (MMPD, UTA-RLDD, DROZY, DMD, DAiSEE; `"daisee_balanced": true` marks the 176 scored pairs) |
+| `index/vv100.jsonl` | the VitalVideos items rebuilt from the 100-subject academic release (702 items) |
+| `index/labels/<dataset>.jsonl` | labels of CREMA-D, RAVDESS, MPIIFaceGaze, RT-GENE and RT-BENE, whose licenses allow sharing them |
+| `index/input_sha256.jsonl`, `index/label_sha256.json`, `index/known_frame_differences.json` | what `check` compares a rebuild with |
+
+Each item gives its test set, task and subject, the source file (a path under the dataset's root, an archive member,
+or a content key where the path would reveal the label or the participant), and, for videos, the frames sent and
+the crop. The [dataset card](https://huggingface.co/datasets/FacePhys/PsyPhys-Bench) describes every field. All other labels are derived from your copies of the
+datasets by `build`.
+
+Download it once (about 215 MB) into `psyphys-index/`; every command below takes `--index psyphys-index/index`:
+
+```bash
+pip install -U huggingface_hub
+hf download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
+# older huggingface_hub: huggingface-cli download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
+```
+
+or from Python:
+
+```python
+from huggingface_hub import snapshot_download
+snapshot_download("FacePhys/PsyPhys-Bench", repo_type="dataset", local_dir="psyphys-index")
+```
+
+The files are JSON Lines and can be read directly:
+
+```python
+import json
+items = [json.loads(line) for line in open("psyphys-index/index/state.jsonl")]
+print(len(items), items[0]["dataset"], items[0]["task"], items[0]["source"])
+```
+
 ## Quick Start
 
 No video, frame or image of any source dataset is redistributed. You request each dataset from its owners; this
@@ -217,8 +258,8 @@ a model and scores it.
 ```bash
 pip install -e .        # Python >= 3.10; pins opencv-python-headless==4.10.0.84 for exact pixels
 
-# 1. the index and your dataset folders (docs/DATASETS.md, configs/roots.example.yaml)
-huggingface-cli download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
+# 1. the index (see above) and your dataset folders (docs/DATASETS.md, configs/roots.example.yaml)
+hf download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
 
 # 2. build the inputs and labels, then check them against the paper's
 python -m psyphys_bench.build --index psyphys-index/index --roots roots.yaml --out psyphys-data
@@ -283,6 +324,7 @@ to build surveillance systems.
   author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
             Zhang, Mingyu and Zhang, Yiru and Wang, Yuntao and Shi, Yuanchun},
   year   = {2026},
-  note   = {FacePhys technical report}
+  note   = {FacePhys technical report},
+  url    = {https://facephys.github.io/PsyPhys-Bench/}
 }
 ```
