@@ -24,7 +24,6 @@
   <a href="https://github.com/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github" alt="Code"/></a>
   <a href="https://huggingface.co/datasets/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Index-Hugging_Face-00A19F" alt="Hugging Face index"/></a>
   <a href="https://facephys.github.io/PsyPhys-Bench/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Project_Page-PsyPhys--Bench-00A19F" alt="Project page"/></a>
-  <img src="https://img.shields.io/badge/Model-coming_later-lightgrey" alt="Model"/>
 </p>
 
 <p align="center">
@@ -133,16 +132,8 @@ chance, and intervals resample whole subjects.
   </tr>
 </table>
 
-## PsyPhys-VLM (coming later)
-
-To test the diagnosis, PsyPhys-VLM keeps the frozen encoder of Qwen3-VL-2B for semantic tasks and adds the two
-missing operations beside it from the source video: skin color averaged at source resolution, a pixel pathway that
-differences neighboring face frames, and optical flow over the upper body. Removing the pixel pathway breaks heart
-rate and removing the flow breaks respiration, so each rate depends on the operation the analysis assigns to it.
-
-<p align="center">
-  <img src="assets/psyphys_vlm.png" alt="PsyPhys-VLM" width="62%"/>
-</p>
+The paper also tests this diagnosis with PsyPhys-VLM, a 2B VLM that adds skin-color averaging and frame
+comparison beside its encoder; it will be released later.
 
 ## Leaderboard
 
@@ -152,13 +143,11 @@ of DMD and identity-balanced DAiSEE, Drowsiness the mean of UTA-RLDD and DROZY. 
 and 95% intervals are in the paper's supplement.
 
 <details>
-<summary><b>All 44 general-VLM runs and PsyPhys-VLM</b> (click to expand)</summary>
+<summary><b>All 44 runs of 30 VLMs</b> (click to expand)</summary>
 
 | Model | Emotion UAR ↑ | Eye BA ↑ | Gaze recall ↑ | HR MAE (r) ↓ | RR MAE (r) ↓ | SpO₂ MAE (r) ↓ | Attention ↑ | Drowsiness ↑ | Recent exercise ↑ |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
 | *Constant predictor / chance* | 0.138 | 0.500 | 0.125 | 16.23 | 5.70 | 1.93 | 0.500 | 0.333 | 0.500 |
-| *Companion model (coming later)* | | | | | | | | | |
-| **PsyPhys-VLM (ours)** | 0.563 | 0.916 | 0.290 | 4.86 (+0.74) | 1.06 (+0.79) | 1.71 (-0.01) | 0.713 | 0.438 | 0.609 |
 | *Proprietary VLMs (API)* | | | | | | | | | |
 | Gemini-4-Argon | 0.532 | 0.896 | 0.401 | 17.06 (+0.17) | 5.58 (+0.12) | 2.21 (+0.05) | 0.613 | 0.450 | 0.392 |
 | Gemini-3.8-Flash | 0.518 | 0.882 | 0.321 | 14.97 (+0.17) | 5.67 (+0.17) | 2.12 (+0.14) | 0.530 | 0.387 | 0.453 |
