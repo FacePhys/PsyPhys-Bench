@@ -22,7 +22,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Paper-coming_soon-00A19F" alt="Paper"/>
   <a href="https://github.com/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github" alt="Code"/></a>
-  <img src="https://img.shields.io/badge/%F0%9F%A4%97_Index-coming_soon-00A19F" alt="Hugging Face index"/>
+  <a href="https://huggingface.co/datasets/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Index-Hugging_Face-00A19F" alt="Hugging Face index"/></a>
   <img src="https://img.shields.io/badge/%F0%9F%8C%90_Project_Page-coming_soon-00A19F" alt="Project page"/>
   <img src="https://img.shields.io/badge/Model-coming_later-lightgrey" alt="Model"/>
 </p>
