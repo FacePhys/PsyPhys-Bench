@@ -7,7 +7,9 @@
   <meta name="description" content="PsyPhys-Bench evaluates whether vision-language models read emotion, gaze, eye state, heart rate, respiration and SpO2 from face video, and recognize attention, drowsiness and recent exercise.">
   <meta property="og:title" content="PsyPhys-Bench">
   <meta property="og:description" content="Can vision-language models perceive psychological and physiological states from faces? 10,110 test items from 21 public datasets, 30 VLMs.">
-  <meta property="og:image" content="assets/teaser.png">
+  <meta property="og:url" content="https://facephys.github.io/PsyPhys-Bench/">
+  <meta property="og:image" content="https://facephys.github.io/PsyPhys-Bench/assets/teaser.png">
+  <link rel="canonical" href="https://facephys.github.io/PsyPhys-Bench/">
   <link rel="icon" href="assets/favicon.png">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -195,8 +197,9 @@
   <div class="container">
     <h2>Get Started</h2>
     <p class="lead" style="text-align:center;margin-bottom:20px">No video, frame or image of any source dataset is
-      redistributed. Request each dataset from its owners; the code rebuilds every input and label from your copies and
-      checks them against what the paper evaluated.</p>
+      redistributed. The <a href="https://huggingface.co/datasets/FacePhys/PsyPhys-Bench">index on Hugging Face</a> (about 215&nbsp;MB) lists every test item and how to
+      rebuild it; request each dataset from its owners, and the <a href="https://github.com/FacePhys/PsyPhys-Bench">code</a>
+      rebuilds every input and label from your copies and checks them against what the paper evaluated.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h4>Build and check</h4><p>Decode the frames each item used, crop them as the evaluation did, derive the labels, and compare every frame and label with the paper's.</p></div>
       <div class="step"><div class="n">2</div><h4>Run a model</h4><p>Any model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API), with the paper's prompts and three phrasings per state question. The configs of the paper's 44 runs are included.</p></div>
@@ -204,7 +207,9 @@
     </div>
     <pre><button class="copy">Copy</button><code><span class="c"># install (Python >= 3.10)</span>
 git clone https://github.com/FacePhys/PsyPhys-Bench && cd PsyPhys-Bench && pip install -e .
-huggingface-cli download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
+
+<span class="c"># download the index (pip install -U huggingface_hub)</span>
+hf download FacePhys/PsyPhys-Bench --repo-type dataset --local-dir psyphys-index
 
 <span class="c"># build the inputs and labels from your dataset folders, then check them against the paper's</span>
 python -m psyphys_bench.build --index psyphys-index/index --roots roots.yaml --out psyphys-data
@@ -225,7 +230,8 @@ python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index 
   author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
             Zhang, Mingyu and Zhang, Yiru and Wang, Yuntao and Shi, Yuanchun},
   year   = {2026},
-  note   = {FacePhys technical report}
+  note   = {FacePhys technical report},
+  url    = {https://facephys.github.io/PsyPhys-Bench/}
 }</code></pre>
   </div>
 </section>
