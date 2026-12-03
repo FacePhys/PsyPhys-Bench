@@ -1,0 +1,4 @@
+interface:
+  display_name: "PsyPhys-Bench: reproduce"
+  short_description: "Build, check and reproduce a paper run of PsyPhys-Bench"
+  default_prompt: "Use $psyphys-reproduce to set up PsyPhys-Bench with my datasets and reproduce the paper's qwen3.5-27b run."

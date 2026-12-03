@@ -21,4 +21,5 @@ include = ["psyphys_bench*"]
 
 [tool.setuptools.package-data]
 psyphys_bench = ["configs/prompts/*.yaml", "configs/models/*.yaml", "configs/models/README.md", "configs/constants/*.json",
+                 "configs/paper_scores.json",
                  "configs/chat_templates/*.jinja"]

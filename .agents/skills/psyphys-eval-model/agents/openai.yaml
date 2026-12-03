@@ -1,0 +1,4 @@
+interface:
+  display_name: "PsyPhys-Bench: evaluate a model"
+  short_description: "Evaluate your own VLM on PsyPhys-Bench through an OpenAI-compatible API"
+  default_prompt: "Use $psyphys-eval-model to evaluate my model on PsyPhys-Bench and place it on the leaderboard."

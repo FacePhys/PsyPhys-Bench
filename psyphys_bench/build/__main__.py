@@ -125,6 +125,13 @@ def main():
                 if a.limit_per_group and seen[g] > a.limit_per_group:
                     continue
                 items.append(i)
+    known = set()
+    for tier in tiers:
+        with open(a.index / f'{tier}.jsonl') as f:
+            known.update(json.loads(line)['dataset'] for line in f)
+    for name in sorted(set(roots) - known):
+        print(f'WARNING roots.yaml: {name!r} is not a dataset of the index; known names: {", ".join(sorted(known))}')
+    a.out.mkdir(parents=True, exist_ok=True)
     report = collections.defaultdict(collections.Counter)
     errors = []
     by_ds = collections.defaultdict(list)

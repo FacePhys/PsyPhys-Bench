@@ -288,14 +288,42 @@ python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index 
   every task mean and state category that is incomplete empty, so it never reports a number on fewer items than the
   paper's.
 
+## Use a Coding Agent
+
+The repository ships two agent skills in `.agents/skills/` (read by Codex; `.claude/skills` links to the same folder
+for Claude Code):
+
+| Skill | What the agent does |
+| --- | --- |
+| `psyphys-reproduce` | installs the package, downloads the index, writes `roots.yaml` for the datasets you have, builds and checks the inputs and labels, serves one of the paper's 44 runs as the paper did, runs and scores it, and compares every test set with the paper's interval |
+| `psyphys-eval-model` | writes a config for your model, smoke-tests it, runs the main evaluation, judges unparsed answers, scores it and prints its leaderboard row |
+
+Start the agent in the repository root and ask, for example:
+
+```text
+Reproduce the paper's qwen3.5-27b run of PsyPhys-Bench. My datasets are under /data (see docs/DATASETS.md);
+a vLLM server with 4 GPUs is available.
+
+Evaluate my model on PsyPhys-Bench. It is served by vLLM at http://localhost:8000/v1 as MyOrg/My-Model.
+```
+
+In Codex the skills can also be called by name (`$psyphys-reproduce`, `$psyphys-eval-model`). The agent asks where
+your datasets are; it does not download them, since each needs its owner's agreement. `AGENTS.md` lists the rules it
+follows. On Windows without symlink support, copy `.agents/skills/` to `.claude/skills/`.
+
+`python -m psyphys_bench.eval.compare RUN_DIR [--paper RUN]` is the command both skills end with: it prints a run
+as a leaderboard row and, with `--paper`, checks every test set against that paper run's 95% interval
+(`psyphys_bench/configs/paper_scores.json`).
+
 ## Repository Structure
 
 ```
 psyphys_bench/
   build/      ground-truth readers, label rules, frame and image rebuilding, annotation parsers
   check.py    frame and label verification against the published hashes
-  eval/       requests (prompts, client), inference, judge, scoring and the paper's summary
-  configs/    prompts, constant-predictor medians, the paper's 44 run configs (models/), a chat template
+  eval/       requests (prompts, client), inference, judge, scoring, the paper's summary, comparison with the paper
+  configs/    prompts, constant-predictor medians, the paper's 44 run configs (models/) and their scores, a chat template
+.agents/skills/   agent skills (Codex; .claude/skills links here for Claude Code); AGENTS.md: rules for agents
 docs/DATASETS.md   where to get each dataset and the folder layout the builder expects
 configs/roots.example.yaml
 ```
