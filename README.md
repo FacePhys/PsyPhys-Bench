@@ -11,7 +11,7 @@
 <p align="center">
   Yifei Li<sup>*</sup> &nbsp;·&nbsp; Juncheng Yan<sup>*</sup> &nbsp;·&nbsp; Naichuan Zheng<sup>*</sup> &nbsp;·&nbsp;
   Jack Tang<sup>*</sup> &nbsp;·&nbsp; Peiyu Wang<sup>*</sup> &nbsp;·&nbsp; Mingyu Zhang &nbsp;·&nbsp;
-  Yiru Zhang &nbsp;·&nbsp; Yuntao Wang &nbsp;·&nbsp; Yuanchun Shi
+  Yiru Zhang &nbsp;·&nbsp; Wenrui Liang &nbsp;·&nbsp; Sicheng Dai &nbsp;·&nbsp; Yuntao Wang &nbsp;·&nbsp; Yuanchun Shi
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ different cues, from facial expressions of emotion to changes in pulse and breat
 existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full range of human
 states untested. We introduce **PsyPhys-Bench**, a systematic evaluation of both kinds of cues: **10,110 test items
 from 21 public datasets** that cover six facial and physiological signals, with physiological labels from contact
-sensors, and three states that depend on these signals. Across **30 VLMs**, emotion and eye state are recognized well
+sensors, and three states that depend on these signals. Across **31 VLMs**, emotion and eye state are recognized well
 above chance and gaze partly, but physiological estimates do not follow the contact sensors (**r ≤ 0.17**),
 regardless of model size or thinking mode. States follow the same split: driver attention, which depends on gaze,
 is judged above chance in nearly every run, while recent exercise, which depends on heart rate, is recognized in
@@ -105,7 +105,7 @@ chance, and intervals resample whole subjects.
 | :-: | --- |
 | **r ≤ 0.17** | **Physiology stays at the constant predictor.** The best heart-rate error is 15.0 bpm against 16.2 for the constant, respiration 5.2 against 5.7 brpm, and no model's estimates correlate with the sensors above r = 0.17, whatever its size, provider or thinking mode. |
 | **86 %** | **Answers come from a prior.** Qwen3.5-397B answers 72 bpm for 86% of heart-rate clips and Qwen3-VL-8B 12 breaths/min for all 365 respiration clips. Rewording the question, explaining how the pulse changes skin color, or adding labeled examples spreads the answers but leaves them uncorrelated with the sensor (\|r\| ≤ 0.33). |
-| **41 / 44 vs 3 / 44** | **States follow the signals they depend on.** Whether a driver looks at the road is judged above chance in 41 of 44 runs; recent exercise, which shows in heart rate, in only 3, none by more than 0.03. |
+| **42 / 45 vs 3 / 45** | **States follow the signals they depend on.** Whether a driver looks at the road is judged above chance in 42 of 45 runs; recent exercise, which shows in heart rate, in only 3, none by more than 0.03. |
 | **0.53 → 0.72** | **The bottleneck is perception.** Given the sensor heart rate as text, InternVL3-78B rises from 0.527 to 0.715 on recent exercise, and Qwen3.8-27B and Qwen3.5-397B rise similarly. |
 | **0.85 → ≤ 0.11** | **The encoder loses the pulse.** A training-free rPPG method recovers heart rate from the very frames the VLMs receive (r = 0.85). A linear decoder reads it from every VLM's patch embedding (r = 0.83-0.86) but not after the projector (r ≤ 0.11); the early attention and MLP branches partly cancel an injected pulse while natural variation in the same band buries what remains. |
 | **±0.2 bpm** | **Answers ignore the temporal evidence.** Freezing or shuffling the frames barely changes the answers, and as an imposed facial flicker sweeps from 48 to 108 bpm, no model's mean answer moves by more than 0.2 bpm. |
@@ -143,7 +143,7 @@ of DMD and identity-balanced DAiSEE, Drowsiness the mean of UTA-RLDD and DROZY. 
 and 95% intervals are in the paper's supplement.
 
 <details>
-<summary><b>All 44 runs of 30 VLMs</b> (click to expand)</summary>
+<summary><b>All 45 runs of 31 VLMs</b> (click to expand)</summary>
 
 | Model | Emotion UAR ↑ | Eye BA ↑ | Gaze recall ↑ | HR MAE (r) ↓ | RR MAE (r) ↓ | SpO₂ MAE (r) ↓ | Attention ↑ | Drowsiness ↑ | Recent exercise ↑ |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: | :-: |
@@ -194,6 +194,7 @@ and 95% intervals are in the paper's supplement.
 | Qwen3-VL-2B | 0.374 | 0.725 | 0.153 | 20.00 (-0.03) | 6.73 (+0.02) | 2.36 (-0.03) | 0.533 | 0.390 | 0.525 |
 | Molmo2-8B | 0.361 | 0.803 | 0.227 | 15.91 (c) | 6.86 (-0.02) | 2.10 (+0.03) | 0.501 | 0.379 | 0.514 |
 | InternVL3.5-8B 🧠 | 0.352 | 0.791 | 0.188 | 16.28 (+0.00) | 6.96 (+0.00) | 2.24 (-0.03) | 0.582 | 0.402 | 0.521 |
+| Skywork-R1V2-38B 🧠 | 0.316 | 0.760 | 0.168 | 15.93 (+0.08) | 6.09 (+0.02) | 2.25 (-0.09) | 0.541 | 0.402 | 0.465 |
 
 </details>
 
@@ -270,8 +271,8 @@ python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index 
   item, and resumes where it stopped. `judge` maps answers the strict parser rejects to an option or a number with a
   text-only model (the paper used gpt-oss-20b, greedy). `score` writes `scores.json` with every test set, the task
   means, the state categories and their subject-bootstrap intervals.
-- `psyphys_bench/configs/models/` holds the configs of the paper's 44 runs: the sampling and thinking settings sent
-  with every request, and how each open model was served (weights revision, vLLM flags). A new model needs one more
+- `psyphys_bench/configs/models/` holds the configs of 44 of the paper's 45 runs (all but Skywork-R1V2-38B, which
+  was served with transformers): the sampling and thinking settings sent with every request, and how each open model was served (weights revision, vLLM flags). A new model needs one more
   file in the same format. With one of these configs, the requests are identical to the paper's, byte for byte.
 - A partial build or an interrupted run can be scored: `score` lists what is missing per test set, warns, and leaves
   every task mean and state category that is incomplete empty, so it never reports a number on fewer items than the
@@ -284,7 +285,7 @@ for Claude Code):
 
 | Skill | What the agent does |
 | --- | --- |
-| `psyphys-reproduce` | installs the package, downloads the index, writes `roots.yaml` for the datasets you have, builds and checks the inputs and labels, serves one of the paper's 44 runs as the paper did, runs and scores it, and compares every test set with the paper's interval |
+| `psyphys-reproduce` | installs the package, downloads the index, writes `roots.yaml` for the datasets you have, builds and checks the inputs and labels, serves one of the paper's runs as the paper did, runs and scores it, and compares every test set with the paper's interval |
 | `psyphys-eval-model` | writes a config for your model, smoke-tests it, runs the main evaluation, judges unparsed answers, scores it and prints its leaderboard row |
 
 Start the agent in the repository root and ask, for example:
@@ -311,7 +312,7 @@ psyphys_bench/
   build/      ground-truth readers, label rules, frame and image rebuilding, annotation parsers
   check.py    frame and label verification against the published hashes
   eval/       requests (prompts, client), inference, judge, scoring, the paper's summary, comparison with the paper
-  configs/    prompts, constant-predictor medians, the paper's 44 run configs (models/) and their scores, a chat template
+  configs/    prompts, constant-predictor medians, the paper's run configs (models/) and their scores, a chat template
 .agents/skills/   agent skills (Codex; .claude/skills links here for Claude Code); AGENTS.md: rules for agents
 docs/DATASETS.md   where to get each dataset and the folder layout the builder expects
 configs/roots.example.yaml
@@ -339,7 +340,7 @@ to build surveillance systems.
 @misc{psyphysbench2026,
   title  = {{PsyPhys-Bench}: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?},
   author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
-            Zhang, Mingyu and Zhang, Yiru and Wang, Yuntao and Shi, Yuanchun},
+            Zhang, Mingyu and Zhang, Yiru and Liang, Wenrui and Dai, Sicheng and Wang, Yuntao and Shi, Yuanchun},
   year   = {2026},
   note   = {FacePhys technical report},
   url    = {https://facephys.github.io/PsyPhys-Bench/}

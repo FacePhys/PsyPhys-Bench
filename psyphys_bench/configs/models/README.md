@@ -1,6 +1,7 @@
 # Model configs
 
-One file per run of the paper (44 runs of 30 VLMs; `-think` = thinking on), plus the text-only judge.
+One file per run of the paper (44 runs of 30 VLMs; `-think` = thinking on), plus the text-only judge. The paper's
+45th run, Skywork-R1V2-38B (thinking always on), was served with transformers and has no config here.
 
 | Field | Use |
 |---|---|
