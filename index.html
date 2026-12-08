@@ -6,7 +6,7 @@
   <title>PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?</title>
   <meta name="description" content="PsyPhys-Bench evaluates whether vision-language models read emotion, gaze, eye state, heart rate, respiration and SpO2 from face video, and recognize attention, drowsiness and recent exercise.">
   <meta property="og:title" content="PsyPhys-Bench">
-  <meta property="og:description" content="Can vision-language models perceive psychological and physiological states from faces? 10,110 test items from 21 public datasets, 30 VLMs.">
+  <meta property="og:description" content="Can vision-language models perceive psychological and physiological states from faces? 10,110 test items from 21 public datasets, 31 VLMs.">
   <meta property="og:url" content="https://facephys.github.io/PsyPhys-Bench/">
   <meta property="og:image" content="https://facephys.github.io/PsyPhys-Bench/assets/teaser.png">
   <link rel="canonical" href="https://facephys.github.io/PsyPhys-Bench/">
@@ -55,7 +55,7 @@
       <div class="stat"><div class="num">10,110</div><div class="label">test items</div></div>
       <div class="stat"><div class="num">21</div><div class="label">public datasets</div></div>
       <div class="stat"><div class="num">9</div><div class="label">tasks in two tiers</div></div>
-      <div class="stat"><div class="num">30</div><div class="label">VLMs, 44 runs</div></div>
+      <div class="stat"><div class="num">31</div><div class="label">VLMs, 45 runs</div></div>
     </div>
   </div>
 </section>
@@ -68,7 +68,7 @@
       exertion. Yet existing human-centric benchmarks focus on facial cues, leaving VLMs' ability to perceive the full
       range of human states untested. We introduce <b>PsyPhys-Bench</b>, a systematic evaluation of both kinds of
       cues: <b>10,110 test items from 21 public datasets</b> that cover six facial and physiological signals, with
-      physiological labels from contact sensors, and three states that depend on these signals. Across <b>30 VLMs</b>,
+      physiological labels from contact sensors, and three states that depend on these signals. Across <b>31 VLMs</b>,
       emotion and eye state are recognized well above chance and gaze partly, but physiological estimates do not follow
       the contact sensors (<b>r&nbsp;≤&nbsp;0.17</b>), regardless of model size or thinking mode. States follow the same
       split: driver attention, which depends on gaze, is judged above chance in nearly every run, while recent
@@ -122,7 +122,7 @@
     <div class="findings">
       <div class="card"><div class="big">r ≤ 0.17</div><h4>Physiology stays at the constant predictor</h4><p>The best heart-rate error is 15.0&nbsp;bpm against 16.2 for a constant answer, respiration 5.2 against 5.7&nbsp;brpm, whatever the model's size, provider or thinking mode.</p></div>
       <div class="card"><div class="big">86%</div><h4>Answers come from a prior</h4><p>Qwen3.5-397B answers 72&nbsp;bpm for 86% of heart-rate clips. Rewording, explaining the pulse, or adding labeled examples leaves the answers uncorrelated with the sensor (|r|&nbsp;≤&nbsp;0.33).</p></div>
-      <div class="card"><div class="big">41 vs 3</div><h4>States follow their signals</h4><p>Of 44 runs, 41 judge whether a driver looks at the road above chance; only 3 recognize recent exercise, none by more than 0.03.</p></div>
+      <div class="card"><div class="big">42 vs 3</div><h4>States follow their signals</h4><p>Of 45 runs, 42 judge whether a driver looks at the road above chance; only 3 recognize recent exercise, none by more than 0.03.</p></div>
       <div class="card"><div class="big">0.53 → 0.72</div><h4>The bottleneck is perception</h4><p>Given the sensor heart rate as text, InternVL3-78B rises from 0.527 to 0.715 on recent exercise; two other large VLMs rise similarly.</p></div>
       <div class="card"><div class="big">0.85 → ≤ 0.11</div><h4>The encoder loses the pulse</h4><p>A training-free rPPG method reads heart rate from the very frames the VLMs get. A linear decoder reads it from the patch embedding (0.83–0.86) but not after the projector.</p></div>
       <div class="card"><div class="big">± 0.2 bpm</div><h4>Answers ignore temporal evidence</h4><p>Freezing or shuffling the frames barely changes the answers, and a facial flicker swept from 48 to 108&nbsp;bpm moves no model's mean answer by more than 0.2&nbsp;bpm.</p></div>
@@ -182,7 +182,7 @@
       rebuilds every input and label from your copies and checks them against what the paper evaluated.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><h4>Build and check</h4><p>Decode the frames each item used, crop them as the evaluation did, derive the labels, and compare every frame and label with the paper's.</p></div>
-      <div class="step"><div class="n">2</div><h4>Run a model</h4><p>Any model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API), with the paper's prompts and three phrasings per state question. The configs of the paper's 44 runs are included.</p></div>
+      <div class="step"><div class="n">2</div><h4>Run a model</h4><p>Any model behind an OpenAI-compatible endpoint (vLLM, SGLang, a provider API), with the paper's prompts and three phrasings per state question. The configs of 44 of the paper's 45 runs are included (all but Skywork-R1V2-38B, served with transformers).</p></div>
       <div class="step"><div class="n">3</div><h4>Score</h4><p>Every test set, the task means, the state categories and subject-bootstrap intervals, by the paper's rules.</p></div>
     </div>
     <pre><button class="copy">Copy</button><code><span class="c"># install (Python >= 3.10)</span>
@@ -208,7 +208,7 @@ python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index 
     <pre><button class="copy">Copy</button><code>@misc{psyphysbench2026,
   title  = {{PsyPhys-Bench}: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?},
   author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
-            Zhang, Mingyu and Zhang, Yiru and Wang, Yuntao and Shi, Yuanchun},
+            Zhang, Mingyu and Zhang, Yiru and Liang, Wenrui and Dai, Sicheng and Wang, Yuntao and Shi, Yuanchun},
   year   = {2026},
   note   = {FacePhys technical report},
   url    = {https://facephys.github.io/PsyPhys-Bench/}
@@ -222,7 +222,8 @@ python -m psyphys_bench.eval.score runs/qwen3.5-27b --index psyphys-index/index 
     <p class="authors">
       <span>Yifei Li<sup>*</sup></span> · <span>Juncheng Yan<sup>*</sup></span> · <span>Naichuan Zheng<sup>*</sup></span> ·
       <span>Jack Tang<sup>*</sup></span> · <span>Peiyu Wang<sup>*</sup></span> · <span>Mingyu Zhang</span> ·
-      <span>Yiru Zhang</span> · <span>Yuntao Wang</span> · <span>Yuanchun Shi</span>
+      <span>Yiru Zhang</span> · <span>Wenrui Liang</span> · <span>Sicheng Dai</span> · <span>Yuntao Wang</span> ·
+      <span>Yuanchun Shi</span>
     </p>
     <p class="affil"><sup>*</sup>Equal contribution</p>
   </div>
