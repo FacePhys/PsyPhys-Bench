@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper-coming_soon-00A19F" alt="Paper"/>
+  <a href="https://arxiv.org/abs/2612.13820"><img src="https://img.shields.io/badge/arXiv-2612.13820-b31b1b?logo=arxiv" alt="arXiv"/></a>
   <a href="https://github.com/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github" alt="Code"/></a>
   <a href="https://huggingface.co/datasets/FacePhys/PsyPhys-Bench"><img src="https://img.shields.io/badge/%F0%9F%A4%97_Index-Hugging_Face-00A19F" alt="Hugging Face index"/></a>
   <a href="https://facephys.github.io/PsyPhys-Bench/"><img src="https://img.shields.io/badge/%F0%9F%8C%90_Project_Page-PsyPhys--Bench-00A19F" alt="Project page"/></a>
@@ -337,12 +337,11 @@ to build surveillance systems.
 ## Citation
 
 ```bibtex
-@misc{psyphysbench2026,
-  title  = {{PsyPhys-Bench}: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?},
-  author = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
-            Zhang, Mingyu and Zhang, Yiru and Liang, Wenrui and Dai, Sicheng and Wang, Yuntao and Shi, Yuanchun},
-  year   = {2026},
-  note   = {FacePhys technical report},
-  url    = {https://facephys.github.io/PsyPhys-Bench/}
+@article{li2026psyphysbench,
+  title   = {{PsyPhys-Bench}: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?},
+  author  = {Li, Yifei and Yan, Juncheng and Zheng, Naichuan and Tang, Jack and Wang, Peiyu and
+             Zhang, Mingyu and Zhang, Yiru and Liang, Wenrui and Dai, Sicheng and Wang, Yuntao and Shi, Yuanchun},
+  journal = {arXiv preprint arXiv:2612.13820},
+  year    = {2026}
 }
 ```
